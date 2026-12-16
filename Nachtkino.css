@@ -1,0 +1,394 @@
+/*
+ * NACHTKINO   /   Petrol   /   Jellyfin Web
+ *
+ * Als Basis das dunkle Theme wählen. Vorhandenes CSS vorher sichern.
+ * Im eigenen Client unter Einstellungen > Anzeige ins CSS-Feld einfügen.
+ * Für alle Webnutzer alternativ im Dashboard unter Branding einfügen.
+ * Zum Entfernen diesen Block bis einschließlich "Ende Nachtkino" löschen.
+ *
+ * Die Reihenfolge der Startseitenbereiche bleibt frei wählbar.
+ * Keine externen Ressourcen. Alle Bilder kommen aus deiner Mediathek.
+ */
+
+/* Farben und Rundung */
+:root {
+  --nk-bg: #070e12;
+  --nk-panel: #102027;
+  --nk-raised: #193139;
+  --nk-text: #f2f8f8;
+  --nk-sub: #abc0c5;
+  --nk-accent: #50e1ce;
+  --nk-ink: #032420;
+  --nk-line: rgba(165, 219, 220, .14);
+  --nk-hover: rgba(60, 211, 194, .13);
+  --nk-radius: 12px;
+  --nk-light: radial-gradient(ellipse 75% 38em at 13% -5%, #0c353b 0%, transparent 85%);
+}
+
+/* Farbvariablen neuerer Weboberflächen */
+:root:root {
+  --jf-palette-background-default: var(--nk-bg);
+  --jf-palette-background-defaultChannel: 7 14 18;
+  --jf-palette-background-paper: var(--nk-panel);
+  --jf-palette-background-paperChannel: 16 32 39;
+  --jf-palette-text-primary: var(--nk-text);
+  --jf-palette-text-secondary: var(--nk-sub);
+  --jf-palette-divider: var(--nk-line);
+  --jf-palette-primary-main: var(--nk-accent);
+  --jf-palette-primary-mainChannel: 80 225 206;
+  --jf-palette-primary-light: #8bf5e8;
+  --jf-palette-primary-dark: #2ec4b1;
+  --jf-palette-primary-contrastText: var(--nk-ink);
+  --jf-palette-secondary-main: var(--nk-accent);
+  --jf-palette-secondary-mainChannel: 80 225 206;
+  --jf-palette-secondary-contrastText: var(--nk-ink);
+  --jf-palette-action-hover: var(--nk-hover);
+  --jf-palette-AppBar-defaultBg: var(--nk-bg);
+  --jf-palette-Button-inheritContainedBg: var(--nk-raised);
+  --jf-card-borderRadius: var(--nk-radius);
+}
+
+/* Hintergrund und Kopfzeile. Transparenz des Videoplayers beibehalten. */
+html, .skinHeader, .libraryPage {
+  color: var(--nk-text);
+}
+html, .backgroundContainer {
+  background-color: var(--nk-bg);
+}
+.backgroundContainer:not(.withBackdrop) {
+  background-image: var(--nk-light);
+}
+.backgroundContainer.withBackdrop {
+  background-color: rgba(5, 15, 20, .91);
+}
+.skinHeader.skinHeader-withBackground:not(.semiTransparent) {
+  background: linear-gradient(110deg, rgba(9, 29, 34, .98), rgba(6, 15, 20, .97));
+  box-shadow: inset 0 -1px var(--nk-line);
+}
+.skinHeader .headerButton {
+  color: var(--nk-text);
+}
+.skinHeader .headerUserButton:not(.headerUserButtonRound) {
+  color: var(--nk-accent);
+  background-color: var(--nk-hover);
+}
+.skinHeader .headerUserButtonRound > div {
+  box-shadow: 0 0 0 2px var(--nk-accent);
+}
+.headerTabs .emby-tab-button {
+  color: var(--nk-sub);
+  text-transform: none;
+  font-weight: 600;
+}
+.headerTabs .emby-tab-button-active {
+  color: var(--nk-text);
+}
+.headerTabs .emby-tab-button-active::after {
+  content: "";
+  position: absolute;
+  width: 2em;
+  height: 3px;
+  bottom: .63em;
+  left: calc(50% - 1em);
+  background-color: var(--nk-accent);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* Bei zweizeiliger Navigation Platz für die erste Überschrift lassen. */
+@media (max-width: 62.49em) {
+  :is(.layout-mobile, .layout-desktop) .skinHeader.noHomeButtonHeader .emby-tab-button {
+    padding-block: 1.1em;
+    min-height: 44px;
+  }
+  :is(.layout-mobile, .layout-desktop):has(.skinHeader.noHomeButtonHeader:not(.hide) .headerTabs:not(.hide)) #indexPage.withTabs {
+    padding-top: calc(8em + env(safe-area-inset-top, 0px)) !important;
+  }
+}
+/* Nur auf der Startseite des klassischen Desktop-Layouts die zwei
+   Register mittig in die Kopfzeile setzen. */
+@media (min-width: 62.5em) and (max-width: 99.99em) {
+  .layout-desktop .skinHeader.noHomeButtonHeader .headerTabs {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 37%;
+    width: max-content;
+  }
+  .layout-desktop .skinHeader.noHomeButtonHeader .emby-tab-button {
+    padding-block: 1.15em;
+  }
+  .layout-desktop:has(.skinHeader.noHomeButtonHeader:not(.hide) .headerTabs:not(.hide)) #indexPage.withTabs {
+    padding-top: 5.25em !important;
+  }
+}
+
+/* Überschriften, Navigation und Bibliotheksschaltflächen */
+.libraryPage .sectionTitle {
+  color: var(--nk-text);
+  letter-spacing: -.025em;
+  line-height: 1.25;
+  font-weight: 650;
+  text-transform: none;
+}
+#indexPage .sectionTitle {
+  font-size: clamp(1.23rem, 1.65vw, 1.85rem);
+}
+.libraryPage .sectionTitleTextButton > .chevron_right,
+.libraryPage .sectionTitleTextButton:hover .sectionTitle,
+.headerTabs .emby-tab-button:hover,
+.headerTabs .emby-tab-button.show-focus:focus,
+.button-link,
+.button-flat:not(.button-delete):hover,
+.inputLabelFocused, .selectLabelFocused, .textareaLabelFocused {
+  color: var(--nk-accent);
+}
+.libraryPage .emby-scrollbuttons .paper-icon-button-light {
+  color: var(--nk-text);
+  border-radius: 50%;
+}
+.mainDrawer, .dialog, .formDialogHeader:not(.formDialogHeader-clear),
+.formDialogFooter:not(.formDialogFooter-clear), .paperList,
+.collapseContent, .visualCardBox, .nowPlayingPlaylist, .appfooter {
+  background-color: var(--nk-panel);
+  color: var(--nk-text);
+}
+.paperList, .visualCardBox {
+  border-radius: var(--nk-radius);
+}
+.navMenuOption:hover, .listItem:hover, .listItem:focus {
+  background: var(--nk-hover);
+}
+.mainDrawer .navMenuOption-selected {
+  color: var(--nk-accent);
+  background: var(--nk-hover) !important;
+  box-shadow: inset 3px 0 var(--nk-accent);
+}
+.homeLibraryButton.raised {
+  background: linear-gradient(115deg, #12363b, var(--nk-panel));
+  color: var(--nk-text);
+  border-radius: var(--nk-radius);
+  box-shadow: inset 0 0 0 1px var(--nk-line);
+  text-transform: none;
+}
+.homeLibraryButton .homeLibraryIcon {
+  color: var(--nk-accent);
+}
+
+/* Große Filmplakate und breite Vorschaubilder.
+   Die Prozentwerte im Raster gelten nur für normale Hochformatkarten.
+   Personen, Detailposter, Dialoge und das TV-Raster behalten ihre Größe. */
+:root {
+  --nk-poster: 43vw;
+  --nk-grid: 50%;
+  --nk-wide: 78vw;
+}
+@media (min-width: 34em) {
+  :root { --nk-poster: 31.2vw; --nk-grid: 33.3333%; --nk-wide: 47vw; }
+}
+@media (min-width: 46em) {
+  :root { --nk-poster: 23.5vw; --nk-grid: 25%; --nk-wide: 31.5vw; }
+}
+@media (min-width: 62.5em) {
+  :root { --nk-poster: 18.9vw; --nk-grid: 20%; --nk-wide: 31.5vw; }
+}
+@media (min-width: 92em) {
+  :root { --nk-poster: 15.75vw; --nk-grid: 16.6666%; --nk-wide: 23.65vw; }
+}
+@media (min-width: 116em) {
+  :root { --nk-poster: 13.5vw; --nk-grid: 14.2857%; --nk-wide: 23.65vw; }
+}
+@media (min-width: 145em) {
+  :root { --nk-poster: 11.8vw; --nk-grid: 12.5%; --nk-wide: 18.9vw; }
+}
+:is(.layout-desktop, .layout-mobile) .libraryPage:not(.itemDetailPage)
+.itemsContainer > .overflowPortraitCard:not(.personCard, [data-type="Person"]) {
+  width: var(--nk-poster);
+}
+:is(.layout-desktop, .layout-mobile) .libraryPage:not(.itemDetailPage)
+.itemsContainer.vertical-wrap > .portraitCard:not(.personCard, [data-type="Person"]) {
+  width: var(--nk-grid);
+}
+:is(.layout-desktop, .layout-mobile) #indexPage
+.itemsContainer > .overflowBackdropCard:not(.overflowBackdropCard-textCard) {
+  width: var(--nk-wide);
+}
+.cardBox:not(.visualCardBox) .cardPadder {
+  background-color: var(--nk-panel);
+}
+.cardBox:not(.visualCardBox) :is(.cardScalable, .cardPadder,
+.cardContent, .cardImageContainer, .cardOverlayContainer, .blurhash-canvas),
+.itemDetailImage, .listItemImage:not(.listItemImage-round) {
+  border-radius: var(--nk-radius);
+}
+.cardBox:not(.visualCardBox) .cardContent-shadow {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .28);
+}
+.libraryPage .cardOverlayContainer {
+  background: linear-gradient(0deg, rgba(2, 10, 14, .88), rgba(4, 17, 22, .25) 55%, rgba(3, 10, 12, .12));
+}
+.libraryPage .cardOverlayContainer > .cardOverlayFab-primary {
+  color: var(--nk-ink);
+  background-color: var(--nk-accent);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .35);
+}
+.libraryPage .cardOverlayContainer > .cardOverlayFab-primary:hover {
+  transform: scale(1.07);
+  background-color: #92f5e8;
+  color: var(--nk-ink);
+}
+.libraryPage .cardFooter-transparent:not(.cardFooter-withlogo) {
+  padding: .6em .05em .35em;
+}
+.libraryPage .cardFooter-transparent .cardText,
+.libraryPage .cardFooter-transparent .cardText > .textActionButton {
+  text-align: start !important;
+}
+.libraryPage .cardFooter-transparent .cardText-first {
+  padding-top: 0;
+  color: var(--nk-text);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.012em;
+}
+.libraryPage .cardFooter-transparent .cardText-secondary,
+.secondaryText, .fieldDescription, .listItem .secondary,
+.inputLabelUnfocused, .textareaLabelUnfocused, .paperListLabel {
+  color: var(--nk-sub);
+}
+.libraryPage .cardFooter-transparent .cardText-secondary {
+  line-height: 1.4;
+  font-size: .87em;
+}
+
+/* Fortschritt bleibt am tatsächlichen Abspielstand des Servers. */
+.libraryPage .innerCardFooterClear.fullInnerCardFooter {
+  padding: 1.6em .8em .75em;
+  background: linear-gradient(transparent, rgba(0, 8, 12, .75));
+  pointer-events: none;
+}
+.libraryPage .itemProgressBar {
+  height: max(4px, .28em);
+  background: rgba(219, 236, 237, .34);
+  border-radius: 1em;
+  overflow: hidden;
+}
+.itemProgressBarForeground:not(.itemProgressBarForeground-recording) {
+  background: linear-gradient(90deg, #0dafa8, var(--nk-accent));
+  border-radius: inherit;
+}
+.countIndicator, .fullSyncIndicator, .playedIndicator, .mediaSourceIndicator {
+  background: var(--nk-accent);
+  color: var(--nk-ink);
+}
+.cardIndicators :is(.playedIndicator, .fullSyncIndicator, .countIndicator) > svg {
+  fill: var(--nk-ink);
+}
+
+/* Film- und Seriendetails */
+.layout-desktop .itemDetailPage .detailRibbon,
+.layout-mobile .itemDetailPage .detailRibbon {
+  background: linear-gradient(110deg, rgba(9, 35, 40, .96), rgba(7, 16, 22, .93));
+  color: var(--nk-text);
+}
+.itemDetailPage .itemBackdrop:not(.personBackdrop)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 11, 14, .24), transparent 40%, rgba(6, 18, 22, .7));
+  pointer-events: none;
+}
+.itemDetailPage .itemName {
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+.itemDetailPage .detailSectionContent {
+  line-height: 1.55;
+}
+.mainDetailButtons .detailButton {
+  border-radius: 50%;
+}
+.mainDetailButtons .btnPlay.detailButton,
+.emby-button.detailFloatingButton, .button-submit:not(.button-delete) {
+  color: var(--nk-ink);
+  background: var(--nk-accent);
+  font-weight: 650;
+}
+.mainDetailButtons .btnPlay.detailButton:is(:hover, :focus),
+.button-submit:not(.button-delete):is(:hover, :focus) {
+  color: var(--nk-ink);
+  background: #90f4e3;
+}
+.button-submit:not(.button-delete), .emby-input, .emby-textarea, .emby-select-withcolor {
+  border-radius: .65em;
+}
+.emby-input, .emby-textarea, .emby-select-withcolor, .emby-select-withcolor > option {
+  color: var(--nk-text);
+  background: var(--nk-raised);
+  border-color: var(--nk-line);
+}
+.emby-input:focus, .emby-textarea:focus, .emby-select-withcolor:focus,
+.emby-checkbox:checked + span + .checkboxOutline {
+  border-color: var(--nk-accent) !important;
+}
+.emby-checkbox:checked + span + .checkboxOutline {
+  background-color: #087c72;
+}
+
+/* Maus, Tastatur und Fernbedienung */
+@media (hover: hover) and (pointer: fine) {
+  .skinHeader .paper-icon-button-light:hover:not(:disabled),
+  .libraryPage .emby-scrollbuttons .paper-icon-button-light:hover:not(:disabled) {
+    color: var(--nk-accent);
+    background-color: var(--nk-hover);
+  }
+  .layout-desktop .libraryPage .card-hoverable:hover .cardOverlayContainer,
+  .homeLibraryButton.raised:hover {
+    box-shadow: inset 0 0 0 2px var(--nk-accent);
+  }
+  .layout-desktop .libraryPage .card-hoverable:hover .cardText-first {
+    color: var(--nk-accent);
+  }
+}
+.libraryPage .card:focus .cardBox:not(.visualCardBox) .cardScalable,
+.libraryPage .card:focus .cardBox.visualCardBox {
+  border-color: var(--nk-accent) !important;
+}
+.libraryPage .card:focus-within .cardScalable,
+.libraryPage .card:focus-visible .cardScalable {
+  outline: 3px solid var(--nk-accent);
+  outline-offset: -3px;
+}
+.libraryPage .card:focus-within .cardOverlayContainer {
+  box-shadow: inset 0 0 0 3px var(--nk-accent);
+}
+.skinHeader button:focus-visible, .mainDrawer a:focus-visible,
+.libraryPage button:focus-visible, .libraryPage .sectionTitleTextButton:focus-visible,
+.libraryPage .homeLibraryButton:focus-visible, .dialog button:focus-visible {
+  outline: 2px solid var(--nk-accent) !important;
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .libraryPage :is(.cardBox, .cardOverlayContainer, .cardOverlayFab-primary, .itemBackdrop) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .libraryPage .cardOverlayContainer > .cardOverlayFab-primary:hover {
+    transform: none;
+  }
+}
+/* Zusätzliche Kartenaktionen und Überspringen im Player */
+:root {
+  --extraCardButtonsVisibility: block;
+}
+.layout-desktop .cardOverlayButton-br > button:not(.hide):not([hidden]) {
+  display: var(--extraCardButtonsVisibility);
+}
+.skip-button-container {
+  bottom: 8rem;
+}
+.skip-button {
+  border-radius: 3em;
+}
+/* Ende Nachtkino */
