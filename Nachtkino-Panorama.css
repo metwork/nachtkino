@@ -402,6 +402,17 @@ html, .backgroundContainer {
   border-radius: 3em;
 }
 
+/* Nur im Videoplayer den Hintergrund der Kopfzeile entfernen.
+   Titel, Tasten und das automatische Ausblenden bleiben bei Jellyfin. */
+.skinHeader.osdHeader,
+.skinHeader.osdHeader .headerTop,
+.skinHeader.osdHeader .videoOsd-appBar {
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
 /* PANORAMA / Desktop
    Die ersten beiden Startseitenbereiche sind „Meine Medien“ und
    „Weiterschauen“. Die nächste sichtbare Reihe steht rechts darunter.
