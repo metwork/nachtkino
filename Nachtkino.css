@@ -1,17 +1,15 @@
-/*
- * NACHTKINO   /   Petrol   /   Jellyfin Web
+/**
+ * NACHTKINO / Jellyfin Web
  *
- * Als Basis das dunkle Theme wählen. Vorhandenes CSS vorher sichern.
- * Im eigenen Client unter Einstellungen > Anzeige ins CSS-Feld einfügen.
- * Für alle Webnutzer alternativ im Dashboard unter Branding einfügen.
- * Zum Entfernen diesen Block bis einschließlich "Ende Nachtkino" löschen.
+ * Select the dark theme and back up your custom CSS before installing.
+ * Use Settings > Display for a single client or Dashboard > Branding
+ * for all web clients, including the sign-in screen.
  *
- * Desktop ab 1120 px. Startseite mit Meine Medien, Weiterschauen, Als Nächstes,
- * dann Kürzlich hinzugefügte Medien. Die Standardreihenfolge funktioniert ebenfalls.
- * Für den Login das serverweite CSS verwenden. Logo und Symbole sind eingebettet.
+ * For the desktop layout, put My Media first and Continue Watching second.
+ * The Moflix logo and library icons are embedded in this stylesheet.
  */
 
-/* Farben und Rundung */
+/* Colors and corner radius */
 :root {
   --nk-bg: #070e12;
   --nk-panel: #102027;
@@ -26,7 +24,7 @@
   --nk-light: radial-gradient(ellipse 75% 38em at 13% -5%, #0c353b 0%, transparent 85%);
 }
 
-/* Farbvariablen neuerer Weboberflächen */
+/* Color tokens for newer versions of Jellyfin Web */
 :root:root {
   --jf-palette-background-default: var(--nk-bg);
   --jf-palette-background-defaultChannel: 7 14 18;
@@ -49,7 +47,7 @@
   --jf-card-borderRadius: var(--nk-radius);
 }
 
-/* Hintergrund und Kopfzeile. Transparenz des Videoplayers beibehalten. */
+/* Page background and header. Keep the video player transparent. */
 html, .skinHeader, .libraryPage {
   color: var(--nk-text);
 }
@@ -96,8 +94,8 @@ html, .backgroundContainer {
   pointer-events: none;
 }
 
-/* Nur die klassische Kopfzeile braucht zusätzlichen Platz. Jellyfin behält
-   sie im modernen Layout versteckt und reserviert dort die Höhe vor main. */
+/* Only the classic header needs extra space. The modern layout keeps a
+   hidden copy of that header and reserves space for its own bar before main. */
 @media (max-width: 62.49em) {
   :is(.layout-mobile, .layout-desktop) .skinHeader.noHomeButtonHeader .emby-tab-button {
     padding-block: 1.1em;
@@ -107,8 +105,7 @@ html, .backgroundContainer {
     padding-top: calc(8em + env(safe-area-inset-top, 0px)) !important;
   }
 }
-/* Nur auf der Startseite des klassischen Desktop-Layouts die zwei
-   Register mittig in die Kopfzeile setzen. */
+/* Center the two home tabs in the classic desktop header. */
 @media (min-width: 62.5em) and (max-width: 99.99em) {
   .layout-desktop .skinHeader.noHomeButtonHeader .headerTabs {
     position: absolute;
@@ -126,7 +123,7 @@ html, .backgroundContainer {
   }
 }
 
-/* Überschriften, Navigation und Bibliotheksschaltflächen */
+/* Headings, navigation and library buttons */
 .libraryPage .sectionTitle {
   color: var(--nk-text);
   letter-spacing: -.025em;
@@ -178,9 +175,8 @@ html, .backgroundContainer {
   color: var(--nk-accent);
 }
 
-/* Große Filmplakate und breite Vorschaubilder.
-   Die Prozentwerte im Raster gelten nur für normale Hochformatkarten.
-   Personen, Detailposter, Dialoge und das TV-Raster behalten ihre Größe. */
+/* Large posters and landscape previews. Apply grid widths only to standard
+   portrait cards. Keep the original sizes for people, details, dialogs and TV. */
 :root {
   --nk-poster: 43vw;
   --nk-grid: 50%;
@@ -274,7 +270,7 @@ html, .backgroundContainer {
   font-size: .87em;
 }
 
-/* Fortschritt bleibt am tatsächlichen Abspielstand des Servers. */
+/* Let Jellyfin set progress widths from the saved playback position. */
 .libraryPage .innerCardFooterClear.fullInnerCardFooter {
   padding: 1.6em .8em .75em;
   background: linear-gradient(transparent, rgba(0, 8, 12, .75));
@@ -298,7 +294,7 @@ html, .backgroundContainer {
   fill: var(--nk-ink);
 }
 
-/* Film- und Seriendetails */
+/* Movie and series details */
 .layout-desktop .itemDetailPage .detailRibbon,
 .layout-mobile .itemDetailPage .detailRibbon {
   background: linear-gradient(110deg, rgba(9, 35, 40, .96), rgba(7, 16, 22, .93));
@@ -348,7 +344,7 @@ html, .backgroundContainer {
   background-color: #087c72;
 }
 
-/* Maus, Tastatur und Fernbedienung */
+/* Mouse, keyboard and remote control */
 @media (hover: hover) and (pointer: fine) {
   .skinHeader .paper-icon-button-light:hover:not(:disabled),
   .libraryPage .emby-scrollbuttons .paper-icon-button-light:hover:not(:disabled) {
@@ -389,7 +385,7 @@ html, .backgroundContainer {
     transform: none;
   }
 }
-/* Zusätzliche Kartenaktionen und Überspringen im Player */
+/* Extra card actions and the player skip button */
 :root {
   --extraCardButtonsVisibility: block;
 }
@@ -403,8 +399,8 @@ html, .backgroundContainer {
   border-radius: 3em;
 }
 
-/* Startseitenlink im Webclient und in Jellyfin Media Player.
-   Der vorhandene Link und sein Name bleiben für die Bedienung erhalten. */
+/* Keep the original home link and its accessible name in Jellyfin Web
+   and Jellyfin Media Player. */
 :root {
   --nk-brand-width: clamp(114px, 9.5vw, 154px);
 }
@@ -436,21 +432,21 @@ html, .backgroundContainer {
 .MuiToolbar-root .MuiStack-root > a.MuiButton-root.MuiButton-sizeLarge:first-child > .MuiButton-startIcon > img {
   visibility: hidden;
 }
-/* In der klassischen Kopfzeile nur das Standardlogo austauschen.
-   Filmtitel und Einblendungen bei der Wiedergabe bleiben unverändert. */
+/* Replace only the default logo in the classic header. Leave video
+   titles and playback overlays intact. */
 .skinHeader:not(.osdHeader) .headerLeft .pageTitleWithDefaultLogo {
   width: var(--nk-brand-width);
   height: calc(var(--nk-brand-width) * .19504);
   background: var(--nk-moflix) left center / contain no-repeat;
 }
 
-/* Moflix | Klassische Wortmarke und Initiale für die Anmeldung. */
+/* Moflix wordmark and sign-in monogram */
 :root {
   --nk-moflix: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221128%22%20height%3D%22220%22%20viewBox%3D%220%200%201128%20220%22%20role%3D%22img%22%20aria-labelledby%3D%22name%22%3E%3Ctitle%20id%3D%22name%22%3EMoflix%3C%2Ftitle%3E%3Cg%20fill%3D%22%23fff5df%22%3E%3Cpath%20id%3D%22M%22%20d%3D%22M6%20158V153C22%20152%2026%20149%2027%20134L34%2034C35%2019%2031%2016%2015%2015V10H58L119%20127%20176%2010H218V15C202%2016%20199%2019%20200%2032L208%20134C209%20149%20212%20152%20228%20153V158H161V153C179%20152%20183%20149%20182%20136L175%2037%20115%20160H111L44%2036%2038%20134C37%20149%2041%20152%2059%20153V158Z%22%2F%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M348%206C395%206%20430%2037%20430%2082C430%20129%20394%20162%20345%20162C297%20162%20263%20131%20263%2086C263%2039%20299%206%20348%206ZM342%2014C310%2014%20291%2039%20291%2078C291%20121%20314%20154%20351%20154C383%20154%20402%20128%20402%2090C402%2046%20379%2014%20342%2014Z%22%2F%3E%3Cpath%20d%3D%22M473%20158V153C491%20152%20494%20149%20494%20135V33C494%2019%20491%2016%20473%2015V10H598L601%2045H595C590%2024%20583%2019%20562%2019H520V79H550C569%2079%20572%2076%20574%2060H580V108H574C572%2091%20569%2088%20550%2088H520V135C520%20149%20524%20152%20545%20153V158Z%22%2F%3E%3Cpath%20d%3D%22M648%20158V153C666%20152%20669%20149%20669%20135V33C669%2019%20666%2016%20648%2015V10H718V15C699%2016%20695%2019%20695%2033V132C695%20147%20698%20149%20715%20149H735C759%20149%20766%20142%20776%20118H782L773%20158Z%22%2F%3E%3Cpath%20d%3D%22M824%20158V153C843%20152%20846%20149%20846%20135V33C846%2019%20843%2016%20824%2015V10H894V15C875%2016%20872%2019%20872%2033V135C872%20149%20875%20152%20894%20153V158Z%22%2F%3E%3Cpath%20d%3D%22M939%20158V153C955%20152%20963%20146%20978%20129L1019%2081%20981%2031C971%2018%20964%2016%20949%2015V10H1020V15C1003%2016%201000%2019%201008%2030L1034%2064%201063%2031C1073%2020%201071%2016%201054%2015V10H1112V15C1097%2016%201087%2021%201075%2035L1041%2073%201087%20133C1099%20148%201106%20152%201122%20153V158H1048V153C1065%20152%201071%20149%201062%20137L1026%2090%20986%20136C976%20148%20982%20152%20999%20153V158Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23e2bb79%22%3E%3Cpath%20d%3D%22M74%20198%20510%20195V201ZM1054%20198%20618%20195V201Z%22%2F%3E%3Cpath%20d%3D%22M564%20214%20554%20180%20564%20175%20574%20180ZM558%20214%20536%20189%20546%20183ZM570%20214%20582%20183%20592%20189ZM551%20214%20520%20199%20529%20193ZM577%20214%20599%20193%20608%20199Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 }
 
-/* Gemeinsame Überschrift für Profilauswahl und manuelle Anmeldung.
-   Die lokalisierte Anmeldeaufforderung und alle Tasten bleiben erhalten. */
+/* Share the heading between profile selection and manual sign-in.
+   Keep the localized prompt and all sign-in options. */
 #loginPage > .padded-bottom-page::before {
   --nk-logo-width: min(70vw, clamp(240px, 17.4vw, 430px));
   content: "";
@@ -470,8 +466,8 @@ html, .backgroundContainer {
   }
 }
 
-/* Im Webclient bleibt der Serverlink oben links bedienbar.
-   Nur bei sichtbarer Anmeldung zeigt er das M aus demselben Logo. */
+/* Keep the server link clickable. Show the monogram only while
+   the sign-in page is visible. */
 @supports selector(body:has(#loginPage)) {
   body:has(#loginPage:not(.hide):not([aria-hidden="true"])) .MuiToolbar-root a.MuiButton-root[href$="#/"]:has(> .MuiButton-startIcon > img[aria-hidden="true"]) {
     font-size: 0;
@@ -490,7 +486,7 @@ html, .backgroundContainer {
 }
 
 
-/* Profilauswahl | Die Reihenfolge und die Anmeldewege verwaltet Jellyfin. */
+/* Jellyfin controls profile order and available sign-in methods. */
 #loginPage {
   --nk-login-top: max(4.5em, calc(48px + env(safe-area-inset-top, 0px)));
   --nk-tile: clamp(84px, calc(16.5vh - 45px), 150px);
@@ -546,8 +542,8 @@ html, .backgroundContainer {
   color: var(--nk-text);
 }
 
-/* Je zwei Rasterspalten bilden ein Profil. Unvollständige Reihen
-   stehen mittig, weitere Profile setzen das Raster nach unten fort. */
+/* Each profile spans two columns. Center incomplete rows and let
+   additional profiles flow onto new rows. */
 #loginPage #divUsers {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -624,8 +620,7 @@ html, .backgroundContainer {
 #loginPage #divUsers .card:focus .cardText,
 #loginPage #divUsers .card:hover .cardText { color: var(--nk-accent); }
 
-/* Die zusätzliche Schaltfläche für den Serverwechsel sowie Hinweise
-   bleiben sichtbar, wenn sie auf dem Server eingerichtet sind. */
+/* Leave room for the optional server switcher and server messages. */
 #loginPage .visualLoginForm:not(.hide) ~ .readOnlyContent {
   padding: 0 min(4vw, clamp(14px, 2.4vh, 30px)) clamp(18px, 3.2vh, 42px);
   border-radius: 0 0 var(--nk-profile-radius) var(--nk-profile-radius);
@@ -661,8 +656,8 @@ html, .backgroundContainer {
   overflow-wrap: anywhere;
 }
 
-/* Platz für die dritte Tastenzeile auf kleinen Handys schaffen.
-   Die Seite kann bei weiteren Konten und Hinweisen normal scrollen. */
+/* Make room for a third row of buttons on small phones.
+   Allow scrolling for additional profiles and messages. */
 @media (max-height: 710px) {
   #loginPage { --nk-tile: clamp(68px, calc(16vh - 33px), 81px); }
   #loginPage > .padded-bottom-page {
@@ -675,8 +670,8 @@ html, .backgroundContainer {
   #loginPage .visualLoginForm:not(.hide) ~ .readOnlyContent { padding-bottom: 14px; }
 }
 
-/* Nur im Videoplayer den Hintergrund der Kopfzeile entfernen.
-   Titel, Tasten und das automatische Ausblenden bleiben bei Jellyfin. */
+/* Remove only the video header background. Jellyfin still manages
+   the title, controls and automatic hiding. */
 .skinHeader.osdHeader,
 .skinHeader.osdHeader .headerTop,
 .skinHeader.osdHeader .videoOsd-appBar {
@@ -687,11 +682,11 @@ html, .backgroundContainer {
 }
 
 /* NACHTKINO / Desktop
-   Die ersten beiden Startseitenbereiche sind „Meine Medien“ und
-   „Weiterschauen“. Die nächste sichtbare Reihe steht rechts darunter.
-   Weitere Bibliotheken und alle Folgen bleiben horizontal erreichbar. */
+   The first two sections are My Media and Continue Watching.
+   Place the next visible row below My Media on the right.
+   More libraries and episodes are available by scrolling horizontally. */
 
-/* Jellyfin kann die beiden Textzeilen direkt in .cardBox ausgeben. */
+/* Some Jellyfin versions place both text lines directly inside .cardBox. */
 .libraryPage .cardBox > .cardText,
 .libraryPage .cardBox > .cardText .textActionButton,
 .libraryPage .cardFooter-transparent .cardText .textActionButton {
@@ -834,8 +829,8 @@ html, .backgroundContainer {
     font-size: calc(.84 * var(--nk-body));
     letter-spacing: 0;
   }
-  /* Bis zu zwei Titelzeilen unter den Postern. Auch verlinkte Titel
-     dürfen umbrechen. Die Jahreszahl folgt dem jeweiligen Titel. */
+  /* Allow two lines for poster titles, including links.
+     Keep the year below the title. */
   .layout-desktop .homeSectionsContainer .overflowPortraitCard .cardBox .cardText-first {
     margin-top: .56em;
     padding: 0 1px .08em;
@@ -879,10 +874,10 @@ html, .backgroundContainer {
     border-radius: var(--nk-radius);
   }
 
-  /* Die linke Spalte ist so breit wie der Inhalt von Weiterschauen.
-     Ist der Bereich leer, fällt die Spalte automatisch zusammen. */
+  /* Size the left column to Continue Watching so it collapses
+     when there is nothing to resume. */
   .layout-desktop .homeSectionsContainer > .section1.verticalSection:not(.hide):not(:empty) {
-    /* Einheitliche Rundung für Bild, Fokus und Auswahlrahmen. */
+    /* Match the corner radius of the image, focus ring and selection border. */
     --nk-radius: clamp(16px, 1vw, 30px);
     grid-row: 1 / 3;
     grid-column: 1;
@@ -902,7 +897,7 @@ html, .backgroundContainer {
     margin: 0;
     --nk-across: 3;
   }
-  /* Überspringt ausgeblendete Musik-, Buch- und Live-TV-Bereiche. */
+  /* Skip hidden music, book and live TV sections. */
   .layout-desktop .homeSectionsContainer > .section1.verticalSection:not(.hide):not(:empty) ~ .verticalSection:not(.hide):not(:empty) {
     grid-column: 2;
     grid-row: 2;
@@ -914,7 +909,7 @@ html, .backgroundContainer {
     --nk-across: 5;
   }
 
-  /* Originale Folgenbilder, Links, Fortschritt und Wiedergabetaste. */
+  /* Keep the original episode artwork, links, progress bar and play button. */
   .layout-desktop .homeSectionsContainer > .section1.verticalSection > .sectionTitle {
     position: absolute;
     z-index: 3;
@@ -1067,8 +1062,8 @@ html, .backgroundContainer {
     font-size: clamp(14px, .74vw, 22px);
   }
 
-  /* Kompakte Bibliothekslinks. Die eingebetteten Symbole bleiben auch
-     dann sichtbar, wenn Jellyfin das Bibliotheksbild nachlädt. */
+  /* Compact library links. Embedded icons stay visible while
+     Jellyfin loads the library artwork. */
   .layout-desktop .homeSectionsContainer > .section0.verticalSection .cardBox {
     position: relative;
     --nk-lib-h: clamp(56px, 2.85vw, 98px);
@@ -1149,7 +1144,7 @@ html, .backgroundContainer {
   .layout-desktop .homeSectionsContainer > .section0.verticalSection .card:focus-within .cardOverlayButton-br > button {
     opacity: 1;
   }
-  /* Das Menü sitzt mittig innerhalb der Kachel und lässt den Rand frei. */
+  /* Center the menu vertically and keep it clear of the tile edge. */
   .layout-desktop .homeSectionsContainer > .section0.verticalSection .cardOverlayButton-br {
     bottom: auto;
     top: 50%;
@@ -1214,13 +1209,13 @@ html, .backgroundContainer {
 @media (min-width: 250em) {
   .layout-desktop .homeSectionsContainer { --nk-posters: 11; }
 }
-/* Auf breiten Monitoren die vierte Folge neben den übrigen zeigen.
-   So kommt die Posterreihe höher, ohne die Plakate zu verkleinern. */
+/* Show a fourth episode on wide displays to move the poster row
+   higher without shrinking the posters. */
 @media (min-width: 112.5em) and (min-aspect-ratio: 2/1) {
   .layout-desktop .homeSectionsContainer {
     --nk-hero: 38.6vw;
     --nk-rail: 4;
-    /* Ohne Weiterschauen füllt die Folgenreihe die gesamte Breite. */
+    /* Use the full width for episodes when Continue Watching is empty. */
     --nk-across: 7;
   }
 }
@@ -1231,4 +1226,4 @@ html, .backgroundContainer {
     --nk-body: clamp(15px, .74vw, 20px);
   }
 }
-/* Ende Nachtkino */
+/* End of Nachtkino */
