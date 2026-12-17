@@ -402,6 +402,52 @@ html, .backgroundContainer {
   border-radius: 3em;
 }
 
+/* Moflix | Anmeldung. Die Grafik ist vollständig eingebettet. */
+:root {
+  --nk-moflix: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221128%22%20height%3D%22220%22%20viewBox%3D%220%200%201128%20220%22%20role%3D%22img%22%20aria-labelledby%3D%22name%22%3E%3Ctitle%20id%3D%22name%22%3EMoflix%3C%2Ftitle%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%22.95%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%2335cec6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2361f0dc%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%22.9%22%3E%3Cstop%20stop-color%3D%22%2372ffd2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2342e5b9%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22c%22%20x1%3D%22.2%22%20y1%3D%220%22%20x2%3D%22.8%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23006669%22%2F%3E%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22%23009591%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300797a%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%3E%3Cpath%20fill%3D%22url(%23c)%22%20d%3D%22M92%2091%20143%2017%20191%2076%20236%2019%20283%20119%20207%20195Q190%20211%20173%20194Z%22%2F%3E%3Cpath%20fill%3D%22%23007677%22%20d%3D%22M191%2076%20233%2020%20279%20119%20266%20130Z%22%2F%3E%3Cpath%20fill%3D%22url(%23a)%22%20d%3D%22M8%20184%2063%2039Q74%2010%20101%2010H126Q144%2010%20155%2024L161%2032C152%2029%20148%2034%20144%2044L87%20191Q81%20207%2064%20207H24Q1%20207%208%20184Z%22%2F%3E%3Cpath%20fill%3D%22url(%23b)%22%20d%3D%22M214%2046%20231%2024Q242%2010%20261%2010H281Q308%2010%20317%2038L363%20184Q370%20207%20347%20207H306Q290%20207%20284%20191L239%2057C234%2043%20223%2037%20214%2046Z%22%2F%3E%3Cpath%20fill%3D%22%2365fac8%22%20d%3D%22M188%20114C188%20108%20194%20105%20200%20108L242%20133C247%20136%20247%20143%20242%20146L200%20172C194%20176%20188%20172%20188%20166Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f8fcff%22%3E%3Cpath%20d%3D%22M413%20205V32H449Q462%2032%20469%2044L509%20114%20549%2044Q556%2032%20569%2032H605V205H560V110L528%20166Q521%20178%20509%20178T490%20166L458%20110V205Z%22%2F%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M685%2072a68%2068%200%201%201%200%20136%2068%2068%200%201%201%200-136Zm0%2040a26%2028%200%201%200%200%2056%2026%2028%200%201%200%200-56Z%22%2F%3E%3Cpath%20d%3D%22M770%20205V112H753V75H770V70C770%2037%20790%2019%20822%2019Q840%2019%20852%2025L845%2059Q837%2056%20830%2056C818%2056%20813%2061%20813%2072V75H845V112H813V205Z%22%2F%3E%3Cpath%20d%3D%22M857%2027H900V205H857ZM916%2075H959V205H916Z%22%2F%3E%3Cpath%20d%3D%22M967%2075H1012Q1018%2075%201021%2080L1043%20113%201065%2080Q1068%2075%201074%2075H1118L1071%20139%201119%20205H1073Q1067%20205%201064%20200L1042%20166%201019%20200Q1016%20205%201010%20205H966L1014%20140Z%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22937.5%22%20cy%3D%2243%22%20r%3D%2224%22%20fill%3D%22%2360f4c9%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* Gemeinsame Überschrift für Profilauswahl und manuelle Anmeldung.
+   Die lokalisierte Anmeldeaufforderung und alle Tasten bleiben erhalten. */
+#loginPage > .padded-bottom-page::before {
+  --nk-logo-width: min(70vw, clamp(240px, 17.4vw, 430px));
+  content: "";
+  content: "" / "Moflix";
+  display: block;
+  width: var(--nk-logo-width);
+  max-width: 100%;
+  height: calc(var(--nk-logo-width) * .19504);
+  margin: 0 auto clamp(16px, 1.15vw, 32px);
+  background: var(--nk-moflix) center / contain no-repeat;
+  pointer-events: none;
+}
+@media (max-height: 580px) {
+  #loginPage > .padded-bottom-page::before {
+    --nk-logo-width: min(58vw, 182px);
+    margin-bottom: 10px;
+  }
+}
+
+/* Im Webclient bleibt der Serverlink oben links bedienbar.
+   Nur bei sichtbarer Anmeldung zeigt er das M aus demselben Logo. */
+@supports selector(body:has(#loginPage)) {
+  body:has(#loginPage:not(.hide):not([aria-hidden="true"])) .MuiToolbar-root a.MuiButton-root[href$="#/"]:has(> .MuiButton-startIcon > img[aria-hidden="true"]) {
+    font-size: 0;
+    min-width: 56px;
+    padding: 6px 4px;
+  }
+  body:has(#loginPage:not(.hide):not([aria-hidden="true"])) .MuiToolbar-root a.MuiButton-root[href$="#/"] > .MuiButton-startIcon:has(> img[aria-hidden="true"]) {
+    width: 48px;
+    height: 28px;
+    margin: 0;
+    background: var(--nk-moflix) left center / auto 100% no-repeat;
+  }
+  body:has(#loginPage:not(.hide):not([aria-hidden="true"])) .MuiToolbar-root a.MuiButton-root[href$="#/"] > .MuiButton-startIcon > img[aria-hidden="true"] {
+    visibility: hidden;
+  }
+}
+
+
 /* Nur im Videoplayer den Hintergrund der Kopfzeile entfernen.
    Titel, Tasten und das automatische Ausblenden bleiben bei Jellyfin. */
 .skinHeader.osdHeader,
