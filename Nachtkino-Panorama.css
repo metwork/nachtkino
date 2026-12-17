@@ -550,6 +550,27 @@ html, .backgroundContainer {
     font-size: calc(.84 * var(--nk-body));
     letter-spacing: 0;
   }
+  /* Bis zu zwei Titelzeilen unter den Postern. Auch verlinkte Titel
+     dürfen umbrechen. Die Jahreszahl folgt dem jeweiligen Titel. */
+  .layout-desktop .homeSectionsContainer .overflowPortraitCard .cardBox .cardText-first {
+    margin-top: .56em;
+    padding: 0 1px .08em;
+    line-height: 1.36;
+  }
+  .layout-desktop .homeSectionsContainer .overflowPortraitCard .cardText-first,
+  .layout-desktop .homeSectionsContainer .overflowPortraitCard .cardText-first .textActionButton {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    max-height: 2.72em;
+    vertical-align: top;
+  }
+  .layout-desktop .homeSectionsContainer .overflowPortraitCard .cardText-first .textActionButton {
+    line-height: inherit;
+  }
   .layout-desktop #indexPage .homeSectionsContainer .itemsContainer > .card.overflowPortraitCard,
   .layout-desktop .homeSectionsContainer .itemsContainer > .card.overflowPortraitCard {
     width: calc((100% + var(--nk-gap)) / var(--nk-posters));
@@ -771,6 +792,8 @@ html, .backgroundContainer {
     --nk-lib-tint: #183541;
     --nk-lib-icon: clamp(22px, 1.18vw, 40px);
     --nk-lib-pad: clamp(12px, .88vw, 30px);
+    --nk-more-size: clamp(34px, 1.4vw, 48px);
+    --nk-more-inset: clamp(8px, .7vw, 24px);
     --nk-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='18' height='13' rx='2'/%3E%3Cpath d='M6 4h12'/%3E%3Cpath fill='black' d='M10 11v5l5-2.5Z'/%3E%3C/svg%3E");
   }
   .layout-desktop .homeSectionsContainer > .section0 [data-collectiontype="movies"] .cardBox {
@@ -829,7 +852,7 @@ html, .backgroundContainer {
     margin: 0;
     padding: 0;
     left: calc(var(--nk-lib-pad) + var(--nk-lib-icon) + .58em);
-    right: .6em;
+    right: calc(var(--nk-more-inset) + var(--nk-more-size) + .4em);
     font-size: clamp(15px, .86vw, 28px);
     font-weight: 600;
     color: var(--nk-text);
@@ -838,12 +861,47 @@ html, .backgroundContainer {
   .layout-desktop .homeSectionsContainer > .section0.verticalSection .cardOverlayContainer {
     background: transparent;
   }
+  .layout-desktop .homeSectionsContainer > .section0.verticalSection .card:focus-within .cardOverlayContainer,
+  .layout-desktop .homeSectionsContainer > .section0.verticalSection .card:focus-within .cardOverlayButton-br > button {
+    opacity: 1;
+  }
+  /* Das Menü sitzt mittig innerhalb der Kachel und lässt den Rand frei. */
   .layout-desktop .homeSectionsContainer > .section0.verticalSection .cardOverlayButton-br {
     bottom: auto;
-    top: 0;
-    right: 0;
-    background: rgba(9,24,31,.96);
-    border-radius: 0 0 0 12px;
+    top: 50%;
+    right: var(--nk-more-inset);
+    transform: translateY(-50%);
+    background: rgba(3, 15, 21, .56);
+    border-radius: 100px;
+  }
+  .layout-desktop .homeSectionsContainer > .section0.verticalSection .cardOverlayButton-br > button {
+    position: relative;
+    box-sizing: border-box;
+    width: var(--nk-more-size);
+    height: var(--nk-more-size);
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    border-radius: 50%;
+    color: var(--nk-lib-tone);
+    font-size: clamp(16px, .63vw, 22px);
+  }
+  .layout-desktop .homeSectionsContainer > .section0.verticalSection .cardOverlayButton-br > button > .material-icons,
+  .layout-desktop .homeSectionsContainer > .section0.verticalSection .cardOverlayButton-br > button > svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: 1em !important;
+    height: 1em !important;
+    font-size: clamp(20px, .78vw, 26px) !important;
+    line-height: 1;
+  }
+  .layout-desktop .homeSectionsContainer > .section0.verticalSection .cardOverlayButton-br > button:hover,
+  .layout-desktop .homeSectionsContainer > .section0.verticalSection .cardOverlayButton-br > button:focus {
+    color: var(--nk-ink);
+    background-color: var(--nk-lib-tone);
   }
   .layout-desktop .homeSectionsContainer > .section0.verticalSection .card:hover .cardScalable,
   .layout-desktop .homeSectionsContainer > .section0.verticalSection .card:focus-within .cardScalable {
