@@ -402,6 +402,47 @@ html, .backgroundContainer {
   border-radius: 3em;
 }
 
+/* Startseitenlink im Webclient und in Jellyfin Media Player.
+   Der vorhandene Link und sein Name bleiben für die Bedienung erhalten. */
+:root {
+  --nk-brand-width: clamp(114px, 9.5vw, 154px);
+}
+@media (max-width: 44em) {
+  :root { --nk-brand-width: clamp(86px, 25vw, 112px); }
+}
+.MuiToolbar-root a.MuiButton-root[href$="#/"],
+.MuiToolbar-root a.MuiButton-root[href="/"],
+.MuiToolbar-root .MuiStack-root > a.MuiButton-root.MuiButton-sizeLarge:first-child {
+  font-size: 0;
+  letter-spacing: 0;
+  line-height: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 5px 7px;
+  flex-shrink: 0;
+}
+.MuiToolbar-root a.MuiButton-root[href$="#/"] > .MuiButton-startIcon,
+.MuiToolbar-root a.MuiButton-root[href="/"] > .MuiButton-startIcon,
+.MuiToolbar-root .MuiStack-root > a.MuiButton-root.MuiButton-sizeLarge:first-child > .MuiButton-startIcon {
+  width: var(--nk-brand-width);
+  height: calc(var(--nk-brand-width) * .19504);
+  margin: 0;
+  background: var(--nk-moflix) center / contain no-repeat;
+  pointer-events: none;
+}
+.MuiToolbar-root a.MuiButton-root[href$="#/"] > .MuiButton-startIcon > img,
+.MuiToolbar-root a.MuiButton-root[href="/"] > .MuiButton-startIcon > img,
+.MuiToolbar-root .MuiStack-root > a.MuiButton-root.MuiButton-sizeLarge:first-child > .MuiButton-startIcon > img {
+  visibility: hidden;
+}
+/* In der klassischen Kopfzeile nur das Standardlogo austauschen.
+   Filmtitel und Einblendungen bei der Wiedergabe bleiben unverändert. */
+.skinHeader:not(.osdHeader) .headerLeft .pageTitleWithDefaultLogo {
+  width: var(--nk-brand-width);
+  height: calc(var(--nk-brand-width) * .19504);
+  background: var(--nk-moflix) left center / contain no-repeat;
+}
+
 /* Moflix | Klassische Wortmarke und Initiale für die Anmeldung. */
 :root {
   --nk-moflix: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221128%22%20height%3D%22220%22%20viewBox%3D%220%200%201128%20220%22%20role%3D%22img%22%20aria-labelledby%3D%22name%22%3E%3Ctitle%20id%3D%22name%22%3EMoflix%3C%2Ftitle%3E%3Cg%20fill%3D%22%23fff5df%22%3E%3Cpath%20id%3D%22M%22%20d%3D%22M6%20158V153C22%20152%2026%20149%2027%20134L34%2034C35%2019%2031%2016%2015%2015V10H58L119%20127%20176%2010H218V15C202%2016%20199%2019%20200%2032L208%20134C209%20149%20212%20152%20228%20153V158H161V153C179%20152%20183%20149%20182%20136L175%2037%20115%20160H111L44%2036%2038%20134C37%20149%2041%20152%2059%20153V158Z%22%2F%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M348%206C395%206%20430%2037%20430%2082C430%20129%20394%20162%20345%20162C297%20162%20263%20131%20263%2086C263%2039%20299%206%20348%206ZM342%2014C310%2014%20291%2039%20291%2078C291%20121%20314%20154%20351%20154C383%20154%20402%20128%20402%2090C402%2046%20379%2014%20342%2014Z%22%2F%3E%3Cpath%20d%3D%22M473%20158V153C491%20152%20494%20149%20494%20135V33C494%2019%20491%2016%20473%2015V10H598L601%2045H595C590%2024%20583%2019%20562%2019H520V79H550C569%2079%20572%2076%20574%2060H580V108H574C572%2091%20569%2088%20550%2088H520V135C520%20149%20524%20152%20545%20153V158Z%22%2F%3E%3Cpath%20d%3D%22M648%20158V153C666%20152%20669%20149%20669%20135V33C669%2019%20666%2016%20648%2015V10H718V15C699%2016%20695%2019%20695%2033V132C695%20147%20698%20149%20715%20149H735C759%20149%20766%20142%20776%20118H782L773%20158Z%22%2F%3E%3Cpath%20d%3D%22M824%20158V153C843%20152%20846%20149%20846%20135V33C846%2019%20843%2016%20824%2015V10H894V15C875%2016%20872%2019%20872%2033V135C872%20149%20875%20152%20894%20153V158Z%22%2F%3E%3Cpath%20d%3D%22M939%20158V153C955%20152%20963%20146%20978%20129L1019%2081%20981%2031C971%2018%20964%2016%20949%2015V10H1020V15C1003%2016%201000%2019%201008%2030L1034%2064%201063%2031C1073%2020%201071%2016%201054%2015V10H1112V15C1097%2016%201087%2021%201075%2035L1041%2073%201087%20133C1099%20148%201106%20152%201122%20153V158H1048V153C1065%20152%201071%20149%201062%20137L1026%2090%20986%20136C976%20148%20982%20152%20999%20153V158Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23e2bb79%22%3E%3Cpath%20d%3D%22M74%20198%20510%20195V201ZM1054%20198%20618%20195V201Z%22%2F%3E%3Cpath%20d%3D%22M564%20214%20554%20180%20564%20175%20574%20180ZM558%20214%20536%20189%20546%20183ZM570%20214%20582%20183%20592%20189ZM551%20214%20520%20199%20529%20193ZM577%20214%20599%20193%20608%20199Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
