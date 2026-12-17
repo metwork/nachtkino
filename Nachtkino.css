@@ -96,13 +96,14 @@ html, .backgroundContainer {
   pointer-events: none;
 }
 
-/* Bei zweizeiliger Navigation Platz für die erste Überschrift lassen. */
+/* Nur die klassische Kopfzeile braucht zusätzlichen Platz. Jellyfin behält
+   sie im modernen Layout versteckt und reserviert dort die Höhe vor main. */
 @media (max-width: 62.49em) {
   :is(.layout-mobile, .layout-desktop) .skinHeader.noHomeButtonHeader .emby-tab-button {
     padding-block: 1.1em;
     min-height: 44px;
   }
-  :is(.layout-mobile, .layout-desktop):has(.skinHeader.noHomeButtonHeader:not(.hide) .headerTabs:not(.hide)) #indexPage.withTabs {
+  :is(.layout-mobile, .layout-desktop):has(.skinHeader.noHomeButtonHeader:not(.hide) .headerTabs:not(.hide)) #indexPage.withTabs:not(.MuiAppBar-root ~ main *) {
     padding-top: calc(8em + env(safe-area-inset-top, 0px)) !important;
   }
 }
@@ -120,7 +121,7 @@ html, .backgroundContainer {
   .layout-desktop .skinHeader.noHomeButtonHeader .emby-tab-button {
     padding-block: 1.15em;
   }
-  .layout-desktop:has(.skinHeader.noHomeButtonHeader:not(.hide) .headerTabs:not(.hide)) #indexPage.withTabs {
+  .layout-desktop:has(.skinHeader.noHomeButtonHeader:not(.hide) .headerTabs:not(.hide)) #indexPage.withTabs:not(.MuiAppBar-root ~ main *) {
     padding-top: 5.25em !important;
   }
 }
