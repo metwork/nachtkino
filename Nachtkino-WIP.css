@@ -1640,4 +1640,52 @@ html, .backgroundContainer {
   .layout-mobile .skip-button-container { bottom: calc(11.5rem + env(safe-area-inset-bottom, 0px)); }
 }
 
+/* Menus and dialogs | Keep native scroll containers and full-screen edges. */
+:root {
+  --nk-popup-radius: 16px;
+  --nk-option-radius: 10px;
+}
+.dialog.actionSheet:not(.actionsheet-fullscreen):not(.dialog-fullscreen),
+.dialog:not(.actionSheet):not(.dialog-fullscreen):not(.dialog-fixedSize):not(.dialog-fullscreen-lowres),
+.MuiPaper-root.MuiMenu-paper,
+.MuiPaper-root.MuiPopover-paper,
+.MuiPaper-root.MuiAutocomplete-paper,
+.MuiPaper-root.MuiDialog-paper:not(.MuiDialog-paperFullScreen) {
+  border-radius: var(--nk-popup-radius) !important;
+}
+@media (min-width: 80.01em) and (min-height: 45.01em) {
+  .dialog.dialog-fixedSize:not(.dialog-fullscreen):not(.actionsheet-fullscreen),
+  .dialog.dialog-fullscreen-lowres:not(.dialog-fullscreen):not(.actionsheet-fullscreen) {
+    border-radius: var(--nk-popup-radius) !important;
+  }
+}
+.dialog.actionSheet.actionsheet-not-fullscreen .actionSheetContent {
+  padding: 6px !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.actionSheet .actionSheetScroller .actionSheetMenuItem,
+.MuiMenu-paper .MuiMenuItem-root,
+.MuiPopover-paper .MuiListItemButton-root,
+.MuiAutocomplete-paper .MuiAutocomplete-option,
+.mainDrawer .navMenuOption,
+.MuiDrawer-paper .MuiListItemButton-root {
+  border-radius: var(--nk-option-radius) !important;
+}
+.actionSheet .actionsheetDivider {
+  margin-left: .65rem;
+  margin-right: .65rem;
+}
+.MuiMenu-paper .MuiMenu-list,
+.MuiPopover-paper .MuiList-root,
+.MuiAutocomplete-paper .MuiAutocomplete-listbox {
+  padding: 6px;
+  box-sizing: border-box;
+}
+.actionSheet .actionSheetMenuItem:focus-visible,
+.MuiMenu-paper .MuiMenuItem-root.Mui-focusVisible {
+  outline: 2px solid var(--nk-accent);
+  outline-offset: -2px;
+}
+
 /* End of Nachtkino 2 WIP */
