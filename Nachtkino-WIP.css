@@ -1853,7 +1853,49 @@ html, .backgroundContainer {
   padding-block: .32em;
   font-size: .93em;
 }
-.layout-desktop .itemDetailPage .detailPagePrimaryContent { max-width: 72rem; }
+/* Limit prose independently so collection grids can use the entire column. */
+.layout-desktop .itemDetailPage .detailPagePrimaryContent .detailSectionContent,
+.layout-desktop .itemDetailPage .detailPagePrimaryContent .itemDetailsGroup {
+  max-width: 72rem;
+}
+.layout-desktop .itemDetailPage .collectionItems .sectionTitleContainer,
+.layout-desktop .itemDetailPage .collectionItems .collectionItemsContainer {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0;
+  margin-right: 0;
+}
+.layout-desktop .itemDetailPage .collectionItems .collectionItemsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(165px, 8.5vw, 340px)), 1fr));
+  gap: clamp(16px, .85vw, 32px);
+  align-items: start;
+}
+.layout-desktop .itemDetailPage .collectionItemsContainer > .card {
+  width: 100% !important;
+  min-width: 0;
+  max-width: none;
+}
+.layout-desktop .itemDetailPage .collectionItemsContainer > .card > .cardBox {
+  margin: 0 !important;
+}
+.layout-desktop .itemDetailPage .collectionItemsContainer .cardText,
+.layout-desktop .itemDetailPage .collectionItemsContainer .cardText .textActionButton {
+  text-align: left !important;
+  padding-inline: 0;
+}
+.layout-desktop .itemDetailPage .collectionItemsContainer .cardText-first,
+.layout-desktop .itemDetailPage .collectionItemsContainer .cardText-first .textActionButton {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.32;
+  max-height: none;
+  height: auto;
+}
+.layout-desktop .itemDetailPage .collectionItemsContainer .cardText-first {
+  padding-top: .55em;
+  font-weight: 600;
+}
 .itemDetailPage .detailSectionContent .itemTags,
 .itemDetailPage .detailSectionContent .itemExternalLinks { font-size: .9em; color: var(--nk-sub); line-height: 1.6; }
 
