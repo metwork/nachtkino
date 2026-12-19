@@ -1912,13 +1912,13 @@ html, .backgroundContainer {
   background: linear-gradient(90deg,#0eaca3,#64f0d7);
 }
 
-/* Posters | Zoom the artwork inside the frame so rail edges stay intact. */
+/* Clip the artwork even when the desktop webview reports no fine pointer. */
+.layout-desktop .libraryPage .card[class*="PortraitCard"] .cardScalable,
+.layout-desktop .libraryPage .card.portraitCard .cardScalable {
+  overflow: hidden;
+  border-radius: var(--nk-radius);
+}
 @media (hover: hover) and (pointer: fine) {
-  .layout-desktop .libraryPage .card-hoverable[class*="PortraitCard"] .cardScalable,
-  .layout-desktop .libraryPage .portraitCard.card-hoverable .cardScalable {
-    overflow: hidden;
-    border-radius: var(--nk-radius);
-  }
   .layout-desktop .libraryPage .card-hoverable[class*="PortraitCard"]:hover .cardScalable,
   .layout-desktop .libraryPage .portraitCard.card-hoverable:hover .cardScalable {
     box-shadow: 0 6px 21px #28d1c436;
@@ -1948,13 +1948,19 @@ html, .backgroundContainer {
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .layout-desktop .libraryPage .card-hoverable .cardImageContainer,
   .layout-desktop .libraryPage .card-hoverable .cardScalable,
   .layout-desktop .homeSectionsContainer .emby-scrollbuttons {
     transition: transform .24s ease, box-shadow .22s ease, opacity .18s ease;
   }
-  .layout-desktop .libraryPage .card-hoverable[class*="PortraitCard"]:hover .cardImageContainer,
-  .layout-desktop .libraryPage .portraitCard.card-hoverable:hover .cardImageContainer {
+}
+/* Use actual mouse hover, independent of input detection and card-hoverable. */
+@media not all and (prefers-reduced-motion: reduce) {
+  .layout-desktop .libraryPage .card[class*="PortraitCard"] .cardImageContainer,
+  .layout-desktop .libraryPage .card.portraitCard .cardImageContainer {
+    transition: transform .24s ease, opacity .18s ease;
+  }
+  .layout-desktop .libraryPage .card[class*="PortraitCard"]:hover .cardImageContainer,
+  .layout-desktop .libraryPage .card.portraitCard:hover .cardImageContainer {
     transform: scale(1.045);
   }
 }
