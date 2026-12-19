@@ -1827,10 +1827,20 @@ html, .backgroundContainer {
   border-radius: .5em;
   padding: .23em .55em;
   margin: .2em .45em .2em 0;
-  background: #11252cdb;
+  background-color: #11252cdb;
   color: #e2efee;
   font-size: .88em;
   line-height: 1.4;
+}
+/* Keep Jellyfin's Fresh or Rotten artwork and reserve space before the score. */
+.itemDetailPage .itemMiscInfo > .mediaInfoItem.mediaInfoCriticRating:not(.hide) {
+  padding-inline-start: 2.05em;
+  background-position: left .5em center;
+  background-size: 1.2em 1.2em;
+  background-repeat: no-repeat;
+}
+[dir="rtl"] .itemDetailPage .itemMiscInfo > .mediaInfoItem.mediaInfoCriticRating:not(.hide) {
+  background-position: right .5em center;
 }
 .itemDetailPage .itemMiscInfo .starIcon,
 .itemDetailPage .itemMiscInfo .star,
