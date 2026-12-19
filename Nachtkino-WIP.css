@@ -1859,9 +1859,16 @@ html, .backgroundContainer {
   }
 }
 
-/* Home | Let artwork fill the hero while keeping all rails reachable. */
+/* Home | Share the freed width with Next Up to keep both grid rows compact. */
 @media (min-width: 70em) {
-  .layout-desktop .homeSectionsContainer { --nk-hero: 46vw; }
+  .layout-desktop .homeSectionsContainer { --nk-hero: 37vw; --nk-rail: 3; }
+  .layout-desktop .homeSectionsContainer > .section1.verticalSection {
+    --nk-play: clamp(46px, 2.45vw, 76px);
+    --nk-inset: clamp(18px, 1vw, 36px);
+  }
+  .layout-desktop .homeSectionsContainer > .section1.verticalSection .cardBox .cardText-first {
+    font-size: clamp(25px, 1.55vw, 50px);
+  }
   .layout-desktop .homeSectionsContainer > .section1.verticalSection .cardImageContainer::before {
     background: linear-gradient(0deg,#04151b 0%,#04151bc9 17%,transparent 63%),
                 linear-gradient(115deg,#021620ac,transparent 65%);
@@ -1877,8 +1884,14 @@ html, .backgroundContainer {
     background: radial-gradient(ellipse at 0% 50%,var(--nk-lib-tint),transparent 90%),#101e25;
   }
 }
+@media (min-width: 80em) {
+  .layout-desktop .homeSectionsContainer { --nk-hero: 35vw; --nk-rail: 4; }
+}
 @media (min-width: 112.5em) and (min-aspect-ratio: 2/1) {
-  .layout-desktop .homeSectionsContainer { --nk-hero: 41.5vw; }
+  .layout-desktop .homeSectionsContainer { --nk-hero: 31vw; --nk-rail: 5; }
+}
+@media (min-width: 160em) and (min-aspect-ratio: 2/1) {
+  .layout-desktop .homeSectionsContainer { --nk-rail: 6; }
 }
 .homeSectionsContainer .card[data-collectiontype] .cardBox::before {
   filter: drop-shadow(0 0 7px #74e6de3b);
