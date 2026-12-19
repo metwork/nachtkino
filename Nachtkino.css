@@ -1246,4 +1246,454 @@ html, .backgroundContainer {
     --nk-body: clamp(15px, .74vw, 20px);
   }
 }
+/* Nachtkino | Detail pages */
+:root {
+  --nk-gold: #e2bb79;
+}
+/* Desktop artwork lives behind the entire page. Mobile loads the image
+   directly into the banner. Keep the desktop window onto the artwork open. */
+.layout-desktop .itemDetailPage {
+  background: transparent;
+  --nk-art-width: min(24vw, clamp(12rem, 21vw, 29rem), 32vh);
+  --nk-overlap: 7.2rem;
+}
+.layout-desktop body:has(.itemDetailPage:not(.hide):not([aria-hidden="true"])) .backgroundContainer.withBackdrop:not(.backgroundContainer-transparent) {
+  background-color: rgba(5, 15, 20, .28);
+}
+.layout-desktop .itemDetailPage .detailPageWrapperContainer,
+.layout-desktop .itemDetailPage .detailPagePrimaryContainer {
+  background: linear-gradient(transparent, var(--nk-bg) var(--nk-overlap));
+}
+.layout-desktop .itemDetailPage .detailPageSecondaryContainer {
+  background: var(--nk-bg);
+}
+.layout-mobile .itemDetailPage {
+  background: var(--nk-bg);
+}
+.layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop) {
+  height: clamp(22rem, 55vh, 55rem);
+  background-position: 50% 32%;
+  background-attachment: scroll;
+}
+.layout-mobile .itemDetailPage .itemBackdrop:not(.personBackdrop) {
+  height: clamp(11rem, 64vw, 44vh);
+  background-position: center;
+}
+.layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop)::after,
+.layout-mobile .itemDetailPage .itemBackdrop:not(.personBackdrop)::after {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(0deg, var(--nk-bg) 0%, rgba(7,14,18,.66) 20%, transparent 62%),
+              linear-gradient(105deg, rgba(4,19,24,.65), transparent 66%),
+              linear-gradient(180deg, rgba(3,10,14,.45), transparent 28%);
+}
+/* Extend the artwork shading behind the transparent desktop toolbar. */
+.layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop)::after {
+  top: -5rem;
+}
+/* Anchor the logo to the end of the banner without moving the preview. */
+.layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop) + .detailLogo:not(.hide) {
+  --nk-logo-height: min(15vh, 9rem);
+  position: relative;
+  top: calc(0px - var(--nk-overlap) - 1.5rem);
+  right: auto;
+  left: 3.3vw;
+  width: var(--nk-art-width);
+  height: var(--nk-logo-height);
+  margin-top: calc(0px - var(--nk-logo-height));
+  background-position: center bottom;
+  background-size: contain;
+  filter: drop-shadow(0 3px 14px #0009);
+  pointer-events: none;
+}
+/* The title and description share one grid track. Keep the poster in its
+   own track so its width is counted once, even with Jellyfin's card margins. */
+.layout-desktop .itemDetailPage .detailPagePrimaryContainer {
+  display: grid;
+  grid-template-columns: var(--nk-art-width) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 3.7vw;
+  padding-left: 3.3vw;
+  padding-right: 3.3vw;
+  box-sizing: border-box;
+  margin-top: calc(0px - var(--nk-overlap));
+}
+.layout-desktop .itemDetailPage .detailPagePrimaryContainer > .detailImageContainer {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  min-width: 0;
+  padding-bottom: 1rem;
+}
+.layout-desktop .itemDetailPage .detailImageContainer .card {
+  float: none;
+  width: 100%;
+  max-width: none;
+  top: 0;
+  left: auto;
+  right: auto;
+  margin: 0 !important;
+  filter: drop-shadow(0 12px 24px #0007);
+}
+.layout-desktop .itemDetailPage .detailPagePrimaryContainer > .detailRibbon,
+.layout-desktop .itemDetailPage .detailPagePrimaryContainer > .detailPagePrimaryContent {
+  grid-column: 2;
+  min-width: 0;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.layout-desktop .itemDetailPage .detailRibbon {
+  position: relative;
+  margin-top: 0;
+  height: auto;
+  min-height: 7.2em;
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+  box-sizing: border-box;
+  background: transparent;
+  gap: 1.25rem;
+}
+.layout-mobile .itemDetailPage .detailRibbon {
+  background: var(--nk-bg);
+  padding-block: .75rem;
+}
+.itemDetailPage .nameContainer h1.parentName,
+.itemDetailPage .nameContainer h1.itemName {
+  font-size: clamp(1.65rem, 2.45vw, 3.8rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin: .15em 0 .28em;
+  text-wrap: balance;
+}
+.itemDetailPage .itemMiscInfo { color: #c3d6d9; font-variant-numeric: tabular-nums; }
+.itemDetailPage .itemMiscInfo .starIcon, .itemDetailPage .itemMiscInfo .star { color: var(--nk-gold); }
+.itemDetailPage .mediaInfoOfficialRating, .itemDetailPage .mediaInfoVideo,
+.itemDetailPage .mediaInfoAudio, .itemDetailPage .mediaInfoResolution, .itemDetailPage .mediaInfoVideoRange {
+  padding: .18em .55em;
+  border: 1px solid #9de3de40;
+  border-radius: .4em;
+  background: #19383e99;
+  color: #d3f5ef;
+  font-weight: 600;
+  font-size: .88em;
+}
+.itemDetailPage .mainDetailButtons {
+  flex-wrap: wrap;
+  gap: .3rem;
+}
+@supports not (selector(:is(button))) {
+  .layout-desktop .itemDetailPage .mainDetailButtons .detailButton {
+    margin: .15rem !important;
+  }
+}
+.layout-desktop .itemDetailPage .mainDetailButtons {
+  max-width: 50%;
+  justify-content: flex-end;
+}
+.itemDetailPage .mainDetailButtons .detailButton {
+  min-width: 44px;
+  min-height: 44px;
+  background-color: #e1ffff0c;
+  box-shadow: inset 0 0 0 1px #e1ffff1f;
+}
+.itemDetailPage .mainDetailButtons .btnPlay.detailButton {
+  border-radius: 2rem;
+  padding-left: 1.55em !important;
+  padding-right: 1.55em !important;
+  color: var(--nk-ink);
+  background: linear-gradient(110deg, #72efdb, #30d2c3);
+  box-shadow: 0 4px 22px #23d7bc26;
+}
+.itemDetailPage .mainDetailButtons .detailButton:hover,
+.itemDetailPage .mainDetailButtons .detailButton:focus {
+  background: #a0f8e9;
+  color: var(--nk-ink);
+}
+.itemDetailPage .trackSelections .selectContainer .detailTrackSelect,
+.itemDetailPage .detailTrackSelect {
+  min-height: 2.45rem;
+  border: 1px solid #9de3de40;
+  background-color: #11292f;
+  color: #e2f5f2;
+  border-radius: .65rem;
+  padding-inline-start: .65em;
+  max-width: 100%;
+}
+.itemDetailPage .detailSectionContent .overview {
+  max-width: 72ch;
+  line-height: 1.65;
+  color: #d2e0e1;
+}
+.itemDetailPage #castContent .cardScalable, .itemDetailPage #guestCastContent .cardScalable,
+.itemDetailPage #castContent .cardPadder, .itemDetailPage #guestCastContent .cardPadder,
+.itemDetailPage #castContent .cardImageContainer, .itemDetailPage #guestCastContent .cardImageContainer,
+.itemDetailPage #castContent .cardOverlayContainer, .itemDetailPage #guestCastContent .cardOverlayContainer {
+  border-radius: 50% !important;
+}
+.itemDetailPage #castContent .cardScalable, .itemDetailPage #guestCastContent .cardScalable { overflow: hidden; }
+.itemDetailPage #castContent .cardPadder, .itemDetailPage #guestCastContent .cardPadder { padding-bottom: 100% !important; height: 0; }
+.itemDetailPage #castContent .cardImageContainer, .itemDetailPage #guestCastContent .cardImageContainer {
+  background-size: cover;
+  background-position: 50% 25%;
+}
+@media (max-width: 68.75em) {
+  .layout-desktop .itemDetailPage .detailRibbon { flex-direction: column; align-items: flex-start; gap: .25rem; }
+  .layout-desktop .itemDetailPage .mainDetailButtons { max-width: 100%; justify-content: flex-start; }
+}
+
+/* Keep episode names and metadata readable on ultrawide displays. */
+@media (min-width: 100em) {
+  .layout-desktop .itemDetailPage .nameContainer .subtitle {
+    font-size: clamp(1.15rem, 1vw, 1.8rem);
+    margin-bottom: .4em;
+  }
+  .layout-desktop .itemDetailPage .itemMiscInfo,
+  .layout-desktop .itemDetailPage .detailPagePrimaryContent,
+  .layout-desktop .itemDetailPage .mainDetailButtons .detailButton {
+    font-size: clamp(1rem, .8vw, 1.5rem);
+  }
+  .layout-desktop .itemDetailPage { --nk-overlap: 10rem; }
+  .layout-desktop .itemDetailPage .detailRibbon {
+    min-height: 10rem;
+  }
+}
+/* Mobile home | Use compact tiles only for library folders. */
+.layout-mobile #indexPage .homeSectionsContainer {
+  --nk-phone-gap: clamp(10px, 2.8vw, 16px);
+}
+.layout-mobile #indexPage .homeSectionsContainer .verticalSection {
+  margin-block: 0 .95rem;
+  padding-block: 0;
+}
+.layout-mobile #indexPage .homeSectionsContainer .sectionTitleContainer {
+  padding-block: 0;
+  margin-block: 0;
+}
+.layout-mobile #indexPage .homeSectionsContainer .sectionTitleTextButton {
+  width: auto;
+  max-width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+}
+.layout-mobile #indexPage .homeSectionsContainer .sectionTitleTextButton .sectionTitle {
+  padding-inline: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.layout-mobile #indexPage .homeSectionsContainer .emby-scroller {
+  padding-block: 0;
+}
+.layout-mobile #indexPage .homeSectionsContainer .cardBox-bottompadded { margin-bottom: 0 !important; }
+.layout-mobile #indexPage .homeSectionsContainer .sectionTitle {
+  font-size: clamp(1.13rem, 4.7vw, 1.45rem);
+  line-height: 1.3;
+  font-weight: 650;
+  margin-block: 0;
+  padding-block: .35rem .7rem;
+}
+.layout-mobile #indexPage .homeSectionsContainer .cardBox {
+  margin: 0 var(--nk-phone-gap) 0 0;
+}
+.layout-mobile #indexPage .homeSectionsContainer .cardText {
+  text-align: start !important;
+  font-size: .93rem;
+  line-height: 1.32;
+}
+.layout-mobile #indexPage .homeSectionsContainer .cardText-first {
+  font-size: 1.06rem;
+  font-weight: 600;
+  padding-top: .48rem;
+}
+.layout-mobile #indexPage .homeSectionsContainer .cardText-secondary { color: #a9c2c7; }
+.layout-mobile #indexPage .homeSectionsContainer .overflowBackdropCard {
+  width: clamp(16rem, 78vw, 25rem);
+}
+.layout-mobile #indexPage .homeSectionsContainer .overflowPortraitCard {
+  width: clamp(8.7rem, 41vw, 13rem);
+}
+.layout-mobile #indexPage .homeSectionsContainer :is(.cardScalable,.cardContent,.cardOverlayContainer,.cardPadder) {
+  border-radius: 15px;
+}
+.layout-mobile #indexPage .homeSectionsContainer .itemProgressBar {
+  height: 5px;
+  background-color: #93afaf70;
+}
+/* Compact library links. Embedded icons stay visible while
+     Jellyfin loads the library artwork. */
+  .layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"]) .cardBox {
+    position: relative;
+    --nk-lib-h: clamp(56px, 2.85vw, 98px);
+    --nk-lib-tone: #83d6ea;
+    --nk-lib-tint: #183541;
+    --nk-lib-icon: clamp(22px, 1.18vw, 40px);
+    --nk-lib-pad: clamp(12px, .88vw, 30px);
+    --nk-more-size: clamp(34px, 1.4vw, 48px);
+    --nk-more-inset: clamp(8px, .7vw, 24px);
+    --nk-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='18' height='13' rx='2'/%3E%3Cpath d='M6 4h12'/%3E%3Cpath fill='black' d='M10 11v5l5-2.5Z'/%3E%3C/svg%3E");
+  }
+  .layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"])[data-collectiontype="movies"] .cardBox {
+    --nk-lib-tone: #69ead4;
+    --nk-lib-tint: #10403e;
+    --nk-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 9h18v10H3z M3 9 2 5l18-3 1 4z M7 4l3 4m3-5 3 4'/%3E%3C/svg%3E");
+  }
+  .layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"])[data-collectiontype="tvshows"] .cardBox {
+    --nk-lib-tone: #b1b8ff;
+    --nk-lib-tint: #292f4b;
+    --nk-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='2' y='4' width='20' height='14' rx='2'/%3E%3Cpath d='M9 21h6'/%3E%3C/svg%3E");
+  }
+  .layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"]) .cardScalable {
+    height: var(--nk-lib-h);
+    background: linear-gradient(105deg, var(--nk-lib-tint), #101d24);
+    box-shadow: inset 0 0 0 1px rgba(194,237,239,.13);
+  }
+  .layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"]) .cardScalable .cardPadder {
+    height: 100%;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"]) .cardImageContainer {
+    background: transparent !important;
+    box-shadow: none;
+  }
+  .layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"]) .cardScalable .blurhash-canvas {
+    opacity: 0;
+  }
+  .layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"]) .cardImageIcon {
+    visibility: hidden;
+  }
+  .layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"]) .cardBox::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: var(--nk-lib-icon);
+    height: var(--nk-lib-icon);
+    left: var(--nk-lib-pad);
+    top: calc(.5 * var(--nk-lib-h));
+    transform: translateY(-50%);
+    background-color: var(--nk-lib-tone);
+    -webkit-mask: var(--nk-symbol) no-repeat center / contain;
+    mask: var(--nk-symbol) no-repeat center / contain;
+    pointer-events: none;
+  }
+  .layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"]) .cardFooter-transparent {
+    padding: 0;
+    position: static;
+  }
+  .layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"]) .cardBox .cardText-first {
+    position: absolute;
+    top: calc(.5 * var(--nk-lib-h));
+    transform: translateY(-50%);
+    margin: 0;
+    padding: 0;
+    left: calc(var(--nk-lib-pad) + var(--nk-lib-icon) + .58em);
+    right: calc(var(--nk-more-inset) + var(--nk-more-size) + .4em);
+    font-size: clamp(15px, .86vw, 28px);
+    font-weight: 600;
+    color: var(--nk-text);
+    pointer-events: none;
+  }
+.layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"]) {
+  width: clamp(6.6rem, 32vw, 12rem);
+}
+.layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"]) .cardBox {
+  --nk-lib-h: 68px;
+  --nk-lib-icon: 21px;
+  --nk-lib-pad: 12px;
+}
+.layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"]) .cardBox .cardText-first {
+  font-size: .91rem;
+  text-align: center !important;
+  top: 71%;
+  left: 5px;
+  padding: 0;
+  right: 5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.layout-mobile #indexPage .homeSectionsContainer .verticalSection .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"]) .cardBox::before {
+  left: 50%;
+  top: 31%;
+  transform: translate(-50%, -50%);
+}
+.layout-mobile #indexPage .homeSectionsContainer .card:is([data-type="CollectionFolder"],[data-type="UserView"],[data-type="View"],[data-type="ManualPlaylistsFolder"]) .cardText-first :is(bdi,a,button) {
+  display: block;
+  width: 100%;
+  text-align: center !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.layout-mobile #indexPage .homeSectionsContainer .sectionTitleTextButton .chevron_right {
+  align-self: center;
+  margin: 0 0 .35rem .25rem;
+  line-height: 1;
+}
+/* Keep the stock player layout and tint the playback and volume sliders. */
+.videoOsdBottom .osdControls .osdPositionSlider,
+.videoOsdBottom .osdControls .osdVolumeSlider { accent-color: var(--nk-accent); }
+.videoOsdBottom .osdControls .mdl-slider-background-lower:not(.mdl-slider-background-lower-clear) {
+  background: var(--nk-accent) !important;
+}
+.videoOsdBottom .osdControls .mdl-slider-background-upper { background-color: #b7d9de52; }
+.videoOsdBottom .osdControls .mdl-slider::-webkit-slider-thumb { background: var(--nk-accent) !important; }
+.videoOsdBottom .osdControls .mdl-slider::-moz-range-thumb { background: var(--nk-accent) !important; }
+/* Leave room for wrapped controls in portrait orientation. */
+@media (max-width: 46em) and (orientation: portrait) {
+  .layout-mobile .skip-button-container { bottom: calc(11.5rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Menus and dialogs | Keep native scroll containers and full-screen edges. */
+:root {
+  --nk-popup-radius: 16px;
+  --nk-option-radius: 10px;
+}
+.dialog.actionSheet:not(.actionsheet-fullscreen):not(.dialog-fullscreen),
+.dialog:not(.actionSheet):not(.dialog-fullscreen):not(.dialog-fixedSize):not(.dialog-fullscreen-lowres),
+.MuiPaper-root.MuiMenu-paper,
+.MuiPaper-root.MuiPopover-paper,
+.MuiPaper-root.MuiAutocomplete-paper,
+.MuiPaper-root.MuiDialog-paper:not(.MuiDialog-paperFullScreen) {
+  border-radius: var(--nk-popup-radius) !important;
+}
+@media (min-width: 80.01em) and (min-height: 45.01em) {
+  .dialog.dialog-fixedSize:not(.dialog-fullscreen):not(.actionsheet-fullscreen),
+  .dialog.dialog-fullscreen-lowres:not(.dialog-fullscreen):not(.actionsheet-fullscreen) {
+    border-radius: var(--nk-popup-radius) !important;
+  }
+}
+.dialog.actionSheet.actionsheet-not-fullscreen .actionSheetContent {
+  padding: 6px !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.actionSheet .actionSheetScroller .actionSheetMenuItem,
+.MuiMenu-paper .MuiMenuItem-root,
+.MuiPopover-paper .MuiListItemButton-root,
+.MuiAutocomplete-paper .MuiAutocomplete-option,
+.mainDrawer .navMenuOption,
+.MuiDrawer-paper .MuiListItemButton-root {
+  border-radius: var(--nk-option-radius) !important;
+}
+.actionSheet .actionsheetDivider {
+  margin-left: .65rem;
+  margin-right: .65rem;
+}
+.MuiMenu-paper .MuiMenu-list,
+.MuiPopover-paper .MuiList-root,
+.MuiAutocomplete-paper .MuiAutocomplete-listbox {
+  padding: 6px;
+  box-sizing: border-box;
+}
+.actionSheet .actionSheetMenuItem:focus-visible,
+.MuiMenu-paper .MuiMenuItem-root.Mui-focusVisible {
+  outline: 2px solid var(--nk-accent);
+  outline-offset: -2px;
+}
+
 /* End of Nachtkino */
