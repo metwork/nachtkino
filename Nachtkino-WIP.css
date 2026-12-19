@@ -2131,14 +2131,13 @@ html, .backgroundContainer {
   background-color: var(--nk-hover);
   color: #91f2e3;
 }
-#searchPage .searchFields, .userPreferencesPage .paperList,
+.userPreferencesPage .paperList,
 #userSettingsPage .paperList, .settingsPage .paperList,
 .filterDialog .paperList, .MuiDrawer-paper .MuiList-root {
   background-color: #102027bf;
   border-radius: 1rem;
   box-shadow: inset 0 0 0 1px var(--nk-line);
 }
-#searchPage .searchfields input, #searchPage .searchFields input,
 .searchInputContainer .emby-input, .settingsPage .emby-input,
 .userPreferencesPage .emby-select, .settingsPage .emby-select,
 .dialog .emby-select, .filterDialog .emby-input, .dialog .emby-input,
@@ -2226,6 +2225,129 @@ html, .backgroundContainer {
   .layout-mobile #indexPage .homeSectionsContainer .overflowBackdropCard { width: clamp(14rem,40vw,22rem); }
   .layout-mobile #loginPage > .padded-bottom-page { justify-content: flex-start; }
 }
+
+/* Search | Frame the field and its icon together. Leave result rails full width. */
+#searchPage {
+  --nk-search-width: min(91%, clamp(54rem, 49vw, 82rem));
+  --nk-search-type: clamp(1rem, .68vw, 1.35rem);
+}
+#searchPage .searchFields,
+#searchPage .searchSuggestions {
+  box-sizing: border-box;
+  width: var(--nk-search-width);
+  margin: 0 auto;
+  padding: 0 !important;
+  text-align: start !important;
+}
+#searchPage .searchFields {
+  padding-top: clamp(1.25rem, 5vh, 5rem) !important;
+}
+#searchPage .searchFieldsInner {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  padding: .3em 1em;
+  font-size: var(--nk-search-type);
+  border-radius: 1em;
+  background: #10232b;
+  box-shadow: inset 0 0 0 1px #91e2da42;
+}
+#searchPage .searchFieldsInner:focus-within {
+  box-shadow: inset 0 0 0 2px var(--nk-accent), 0 6px 26px #0eaea418;
+}
+#searchPage .searchFieldsInner .searchfields-icon {
+  align-self: center;
+  font-size: 1.4em;
+  margin: 0;
+  color: var(--nk-accent);
+}
+#searchPage .searchFieldsInner .inputContainer {
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  margin: 0;
+}
+#searchPage .searchFields #searchTextInput {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  height: 2.5em;
+  margin: 0;
+  padding: 0 .7em;
+  font-size: 1.18em;
+  color: var(--nk-text);
+  caret-color: var(--nk-accent);
+  background: transparent;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+#searchPage #searchTextInput::placeholder { color: var(--nk-sub); opacity: 1; }
+#searchPage .searchSuggestions .sectionTitle {
+  margin: 1.5em 0 .75em;
+  padding: 0 !important;
+  font-size: calc(1.3 * var(--nk-search-type));
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+#searchPage .searchSuggestionsList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55em .85em;
+  padding: 0 0 3rem !important;
+  font-size: var(--nk-search-type);
+}
+#searchPage .searchSuggestionsList .button-link {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: .8em 1em !important;
+  border-radius: .75em;
+  background: #12252dba;
+  color: #e2edef;
+  font-size: 1em;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  text-decoration: none !important;
+  text-transform: none;
+}
+#searchPage .searchSuggestionsList .button-link::after {
+  content: "";
+  flex: none;
+  width: .38em;
+  height: .38em;
+  margin-inline-start: 1em;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  opacity: .48;
+}
+[dir="rtl"] #searchPage .searchSuggestionsList .button-link::after { transform: rotate(-135deg); }
+#searchPage .searchSuggestionsList .button-link:hover,
+#searchPage .searchSuggestionsList .button-link:focus {
+  background: #15383c;
+  color: var(--nk-accent);
+}
+#searchPage .searchSuggestionsList .button-link:focus {
+  outline: 2px solid var(--nk-accent);
+  outline-offset: -2px;
+}
+@media (max-width: 48em) {
+  #searchPage .searchSuggestionsList { grid-template-columns: minmax(0, 1fr); }
+  #searchPage .searchFields { padding-top: 1rem !important; }
+  #searchPage .searchSuggestions .sectionTitle { margin-top: 1em; }
+}
+
 
 
 /* End of Nachtkino 3 WIP */
