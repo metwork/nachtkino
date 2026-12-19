@@ -2240,15 +2240,17 @@ html, .backgroundContainer {
   text-align: start !important;
 }
 #searchPage .searchFields {
-  padding-top: clamp(1.25rem, 5vh, 5rem) !important;
+  padding-top: clamp(1.25rem, 3vh, 2.6rem) !important;
 }
 #searchPage .searchFieldsInner {
+  position: relative;
   display: flex;
   box-sizing: border-box;
   align-items: center;
   width: 100%;
   max-width: none;
-  padding: .3em 1em;
+  height: clamp(54px, 3.2vw, 68px);
+  padding: 0 1em;
   font-size: var(--nk-search-type);
   border-radius: 1em;
   background: #10232b;
@@ -2259,24 +2261,38 @@ html, .backgroundContainer {
 }
 #searchPage .searchFieldsInner .searchfields-icon {
   align-self: center;
+  line-height: 1;
   font-size: 1.4em;
   margin: 0;
   color: var(--nk-accent);
 }
 #searchPage .searchFieldsInner .inputContainer {
+  position: relative;
+  height: 100%;
   min-width: 0;
   flex: 1;
-  padding: 0;
-  margin: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+/* Keep generated labels accessible without reserving a line above the query. */
+#searchPage .searchFieldsInner label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 #searchPage .searchFields #searchTextInput {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: block;
   box-sizing: border-box;
   width: 100%;
-  min-height: 44px;
-  height: 2.5em;
-  margin: 0;
-  padding: 0 .7em;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 .7em !important;
+  line-height: normal;
   font-size: 1.18em;
   color: var(--nk-text);
   caret-color: var(--nk-accent);
@@ -2346,6 +2362,73 @@ html, .backgroundContainer {
   #searchPage .searchSuggestionsList { grid-template-columns: minmax(0, 1fr); }
   #searchPage .searchFields { padding-top: 1rem !important; }
   #searchPage .searchSuggestions .sectionTitle { margin-top: 1em; }
+}
+
+/* Bound the desktop scrollers to the same gutters as the home page. */
+@media (min-width: 70em) {
+  .layout-desktop #searchPage .searchResults {
+    --nk-gap: clamp(14px, .87vw, 36px);
+    --nk-posters: 5;
+    --nk-episodes: 4;
+  }
+  .layout-desktop #searchPage .searchResults .verticalSection {
+    margin: 0 3.3vw clamp(2rem, 2vw, 4rem);
+  }
+  .layout-desktop #searchPage .searchResults .emby-scroller,
+  .layout-desktop #searchPage .searchResults .itemsContainer,
+  .layout-desktop #searchPage .searchResults .sectionTitle,
+  .layout-desktop #searchPage .searchResults .emby-scrollbuttons {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .layout-desktop #searchPage .searchResults .sectionTitle {
+    font-size: clamp(1.4rem, 1.12vw, 2.4rem);
+    letter-spacing: -.025em;
+    margin: 0 0 .45em;
+  }
+  .layout-desktop #searchPage .searchResults .itemsContainer > .overflowPortraitCard {
+    width: calc((100% + var(--nk-gap)) / var(--nk-posters));
+  }
+  .layout-desktop #searchPage .searchResults .itemsContainer > .overflowBackdropCard {
+    width: calc((100% + var(--nk-gap)) / var(--nk-episodes));
+  }
+  .layout-desktop #searchPage .searchResults .overflowPortraitCard > .cardBox,
+  .layout-desktop #searchPage .searchResults .overflowBackdropCard > .cardBox {
+    margin: 0 var(--nk-gap) 0 0 !important;
+  }
+  .layout-desktop #searchPage .searchResults .cardText {
+    font-size: clamp(15px, .77vw, 25px);
+    text-align: start !important;
+  }
+  .layout-desktop #searchPage .searchResults .cardText-first { margin-top: .5em; }
+  .layout-desktop #searchPage .searchResults .cardText-secondary {
+    font-size: clamp(13px, .62vw, 21px);
+  }
+  .layout-desktop #searchPage .searchResults .cardText-first,
+  .layout-desktop #searchPage .searchResults .cardText-first .textActionButton {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.32;
+  }
+}
+@media (min-width: 87.5em) {
+  .layout-desktop #searchPage .searchResults { --nk-posters: 6; }
+}
+@media (min-width: 110em) {
+  .layout-desktop #searchPage .searchResults { --nk-posters: 7; --nk-episodes: 5; }
+}
+@media (min-width: 135em) {
+  .layout-desktop #searchPage .searchResults { --nk-posters: 8; --nk-episodes: 6; }
+}
+@media (min-width: 190em) {
+  .layout-desktop #searchPage .searchResults { --nk-posters: 9; --nk-episodes: 7; }
+}
+@media (min-width: 250em) {
+  .layout-desktop #searchPage .searchResults { --nk-posters: 11; --nk-episodes: 8; }
 }
 
 
