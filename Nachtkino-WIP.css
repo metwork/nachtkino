@@ -2011,6 +2011,20 @@ html, .backgroundContainer {
   background: linear-gradient(90deg,#0eaca3,#64f0d7);
 }
 
+/* Keep desktop badges clear of rounded poster corners. */
+.layout-desktop .libraryPage .card[class*="PortraitCard"] .cardIndicators,
+.layout-desktop .libraryPage .card.portraitCard .cardIndicators {
+  top: 10px;
+  right: 10px;
+}
+[dir="rtl"] .layout-desktop .libraryPage .card[class*="PortraitCard"] .cardIndicators,
+[dir="rtl"] .layout-desktop .libraryPage .card.portraitCard .cardIndicators,
+.layout-desktop[dir="rtl"] .libraryPage .card[class*="PortraitCard"] .cardIndicators,
+.layout-desktop[dir="rtl"] .libraryPage .card.portraitCard .cardIndicators {
+  right: auto;
+  left: 10px;
+}
+
 /* Keep poster actions inside the rounded frame on hover and keyboard focus. */
 .layout-desktop .libraryPage .card[class*="PortraitCard"] .cardOverlayButton-br,
 .layout-desktop .libraryPage .card.portraitCard .cardOverlayButton-br {
