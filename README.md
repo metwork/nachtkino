@@ -1,51 +1,65 @@
 # Nachtkino
 
-A dark, teal-accented theme for Jellyfin Web. Resume a film on the left, browse your libraries and upcoming episodes on the right, and keep a full row of large posters in view below.
+A dark theme for Jellyfin Web with teal controls, a compact library menu and a home screen that adapts to what you’re watching.
 
-![Nachtkino on an ultrawide display with Continue Watching beside My Media and Next Up](screenshots/home.webp)
+![Ultrawide home screen with Continue Watching on the left, library shortcuts and Next Up on the right, and nine movie posters below](screenshots/home.webp)
 
 ## Install
 
-Choose Jellyfin’s **Dark** theme and back up your existing custom CSS. Pick one place to install Nachtkino.
-
-| Scope | Where to paste the CSS |
-| --- | --- |
-| All users, including the sign-in screen | **Dashboard → Branding → Custom CSS** |
-| Your current web client | **Settings → Display → Custom CSS** |
-
-Paste this line **at the top** of the CSS field, save, and reload Jellyfin.
+Choose Jellyfin’s **Dark** theme. Paste the following line at the top of **one** Custom CSS field, save and reload Jellyfin.
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/metwork/nachtkino@main/Nachtkino.css");
 ```
 
-The import follows the latest version on `main`. If you prefer a local copy, paste the contents of [Nachtkino.css](Nachtkino.css) into the same field instead. The Moflix wordmark and library icons are embedded in the stylesheet.
+| Where to install | Who sees the theme |
+| --- | --- |
+| **Dashboard → Branding → Custom CSS** | Everyone using the web interface, including the sign-in screen |
+| **Settings → Display → Custom CSS** | Only the current web client |
 
-**Upgrading from Panorama?** Replace the old `Nachtkino-Panorama.css` import with the line above. The desktop layout is now part of Nachtkino. If you already import `Nachtkino.css`, keep your current import.
+Already using the import above? It follows Stable automatically. If you’re switching from `Nachtkino-WIP.css`, Panorama or a pinned version, replace that import with the line above. Remove any duplicate imports.
 
-## Set up the home screen
+For a local installation, paste the contents of [Nachtkino.css](Nachtkino.css) into the field instead. The Moflix wordmark and library icons are embedded in the stylesheet.
 
-Under **Settings → Home**, arrange the first sections in this order.
+## Arrange your home screen
 
-1. **My Media** supplies the compact library buttons.
-2. **Continue Watching** fills the large panel when you have something to resume.
-3. **Next Up** shows the next episodes below the library buttons.
-4. **Latest Media** adds the poster rows below.
+Open **Settings → Home** and put these sections first, in order.
 
-The desktop layout starts at `70em` (about 1120 CSS pixels at the default font size). It uses the positions of the first two sections, so changing their order can put the wrong content in the large panel.
+1. **My Media** shows compact shortcuts to your libraries.
+2. **Continue Watching** gives the current film or episode its own panel.
+3. **Next Up** puts upcoming episodes beside that panel.
+4. **Latest Media** adds full-width rows of recent titles.
 
-## Laptop and mobile previews
+The desktop layout starts at `70em` (about 1120 CSS pixels at the default font size). Nachtkino uses the positions of the first two sections to place the shortcuts and resume panel. If the wrong content appears in the large panel, check the section order first.
+
+When there’s nothing to resume, the library shortcuts and episode row expand to fill the available width.
+
+![Laptop view with full-width library shortcuts and Next Up above recently added movies](screenshots/laptop.webp)
+
+## Browse and play
+
+On desktop, hovering over a poster zooms the artwork while the episode count and action buttons stay in place. In search results, long movie titles can wrap to a second line.
+
+![Movie details with a title logo, poster, playback controls, overview and track selectors](screenshots/movie.webp)
+
+On an episode page, select the series logo to open the series. Movie logos replace the repeated title and have no click action. If a logo is unavailable, the text title remains. Playback keeps Jellyfin’s standard controls with a teal seek bar.
+
+## Mobile
 
 <table>
   <tr>
-    <td width="80%" valign="top"><img src="screenshots/laptop.webp" alt="Laptop home screen with full-width library and episode rows"><br>When Continue Watching is empty, the library buttons and episode row expand across the screen.</td>
-    <td width="20%" valign="top"><img src="screenshots/login.webp" alt="Mobile sign-in screen with the Moflix logo and nine sample profiles in three columns"></td>
+    <th>Home</th>
+    <th>Sign in</th>
+  </tr>
+  <tr>
+    <td valign="top"><img width="320" src="screenshots/mobile.webp" alt="Mobile library shortcuts above Continue Watching and Next Up"></td>
+    <td valign="top"><img width="320" src="screenshots/login.webp" alt="Moflix sign-in screen with nine sample profiles in three columns and manual sign-in options"></td>
   </tr>
 </table>
 
-The sign-in screen groups profiles in three columns and keeps Jellyfin’s available sign-in options. Apply the theme server-wide to see it before signing in.
+Apply the theme server-wide to style the sign-in screen. Clients that render Jellyfin Web can use custom CSS. Apps with their own native interface may ignore it.
 
-These screenshots use a local preview with sample artwork and profiles. Your library, account names, and available controls come from Jellyfin.
+All screenshots come from local previews with sample artwork and profiles. Your library, account names and available controls come from Jellyfin.
 
 ## Customize or remove
 
@@ -57,6 +71,6 @@ To change the accent color, put an override **below** the import.
 }
 ```
 
-- **Still seeing an older layout?** Reload with **Ctrl + F5** and check for a second theme import. CDN updates can take time to reach every cache.
-- **No change in a native app?** Nachtkino works in clients that load Jellyfin Web custom CSS. Clients with their own native interface may ignore it.
-- **To uninstall**, remove the import or the pasted stylesheet and any overrides you added, then save and reload.
+If you still see an older layout, check for a second import and reload with **Ctrl + F5** or restart the app. CDN caches can take time to refresh.
+
+To uninstall, remove the import or pasted stylesheet along with your overrides, save and reload.
