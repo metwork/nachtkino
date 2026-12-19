@@ -2011,6 +2011,26 @@ html, .backgroundContainer {
   background: linear-gradient(90deg,#0eaca3,#64f0d7);
 }
 
+/* Keep poster actions inside the rounded frame on hover and keyboard focus. */
+.layout-desktop .libraryPage .card[class*="PortraitCard"] .cardOverlayButton-br,
+.layout-desktop .libraryPage .card.portraitCard .cardOverlayButton-br {
+  margin: .55em;
+  transform: none !important;
+}
+.layout-desktop .libraryPage .card[class*="PortraitCard"] .cardOverlayButton-br > button,
+.layout-desktop .libraryPage .card.portraitCard .cardOverlayButton-br > button,
+.layout-desktop .libraryPage .card[class*="PortraitCard"] .cardOverlayButton-br .cardOverlayButtonIcon,
+.layout-desktop .libraryPage .card.portraitCard .cardOverlayButton-br .cardOverlayButtonIcon {
+  transform: none !important;
+  scale: none !important;
+  transition-property: opacity, color, background-color, box-shadow;
+}
+.layout-desktop .libraryPage .card[class*="PortraitCard"] .cardOverlayButton-br > button.show-focus:focus,
+.layout-desktop .libraryPage .card.portraitCard .cardOverlayButton-br > button.show-focus:focus {
+  outline: 2px solid var(--nk-accent);
+  outline-offset: -2px;
+}
+
 /* Clip the artwork even when the desktop webview reports no fine pointer. */
 .layout-desktop .libraryPage .card[class*="PortraitCard"] .cardScalable,
 .layout-desktop .libraryPage .card.portraitCard .cardScalable {
