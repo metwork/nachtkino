@@ -1737,6 +1737,19 @@ html, .backgroundContainer {
 /* Keep Jellyfin's native series action and accessible name. The logo is
    hidden at 68.75em and below, where the normal text link must remain. */
 @media (min-width: 68.751em) {
+  /* Keep the main title accessible and preserve any distinct original title.
+     The artwork stays decorative. Episodes use a separate parent link. */
+  .layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop) + .detailLogo[style*="background-image"][style*="url("]:not(.hide) ~ .detailPageWrapperContainer .nameContainer > h1.itemName.parentNameLast {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+  }
   .layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop) + .detailLogo[style*="background-image"][style*="url("]:not(.hide) ~ .detailPageWrapperContainer .nameContainer h1.parentName {
     position: relative;
     margin: 0;
