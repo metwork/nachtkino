@@ -2054,12 +2054,32 @@ html, .backgroundContainer {
 }
 /* Use actual mouse hover, independent of input detection and card-hoverable. */
 @media not all and (prefers-reduced-motion: reduce) {
-  .layout-desktop .libraryPage .card[class*="PortraitCard"] .cardImageContainer,
-  .layout-desktop .libraryPage .card.portraitCard .cardImageContainer {
-    transition: transform .24s ease, opacity .18s ease;
+  /* Zoom only the artwork so episode counts and progress stay anchored. */
+  .layout-desktop .libraryPage .card[class*="PortraitCard"] .cardImageContainer::after,
+  .layout-desktop .libraryPage .card.portraitCard .cardImageContainer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    background-image: inherit;
+    background-position: inherit;
+    background-size: inherit;
+    background-repeat: no-repeat;
+    pointer-events: none;
   }
-  .layout-desktop .libraryPage .card[class*="PortraitCard"]:hover .cardImageContainer,
-  .layout-desktop .libraryPage .card.portraitCard:hover .cardImageContainer {
+  .layout-desktop .libraryPage .card[class*="PortraitCard"] .cardImageContainer::after,
+  .layout-desktop .libraryPage .card.portraitCard .cardImageContainer::after,
+  .layout-desktop .libraryPage .card[class*="PortraitCard"] .cardImageContainer > .cardImage,
+  .layout-desktop .libraryPage .card.portraitCard .cardImageContainer > .cardImage {
+    transition: transform .24s ease;
+  }
+  .layout-desktop .libraryPage .card[class*="PortraitCard"]:hover .cardImageContainer::after,
+  .layout-desktop .libraryPage .card.portraitCard:hover .cardImageContainer::after,
+  .layout-desktop .libraryPage .card[class*="PortraitCard"]:hover .cardImageContainer > .cardImage,
+  .layout-desktop .libraryPage .card.portraitCard:hover .cardImageContainer > .cardImage {
     transform: scale(1.045);
   }
 }
