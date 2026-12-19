@@ -1289,14 +1289,22 @@ html, .backgroundContainer {
               linear-gradient(105deg, rgba(4,19,24,.65), transparent 66%),
               linear-gradient(180deg, rgba(3,10,14,.45), transparent 28%);
 }
-/* Use Jellyfin's own logo asset. Preserve text titles and episode links. */
-.layout-desktop .itemDetailPage .detailLogo:not(.hide) {
-  top: clamp(5rem, 10vh, 10rem);
+/* Extend the artwork shading behind the transparent desktop toolbar. */
+.layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop)::after {
+  top: -5rem;
+}
+/* Anchor the logo to the end of the banner without moving the preview. */
+.layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop) + .detailLogo:not(.hide) {
+  --nk-logo-height: min(15vh, 9rem);
+  position: relative;
+  top: calc(0px - var(--nk-overlap) - 1.5rem);
   right: auto;
-  left: 5vw;
-  width: min(32vw, 31rem);
-  height: min(15vh, 11rem);
-  background-position: left center;
+  left: 3.3vw;
+  width: var(--nk-art-width);
+  height: var(--nk-logo-height);
+  margin-top: calc(0px - var(--nk-logo-height));
+  background-position: center bottom;
+  background-size: contain;
   filter: drop-shadow(0 3px 14px #0009);
   pointer-events: none;
 }
