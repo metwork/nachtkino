@@ -1250,7 +1250,23 @@ html, .backgroundContainer {
 :root {
   --nk-gold: #e2bb79;
 }
-.layout-desktop .itemDetailPage,
+/* Desktop artwork lives behind the entire page. Mobile loads the image
+   directly into the banner. Keep the desktop window onto the artwork open. */
+.layout-desktop .itemDetailPage {
+  background: transparent;
+  --nk-art-width: min(24vw, clamp(12rem, 21vw, 29rem), 32vh);
+  --nk-overlap: 7.2rem;
+}
+.layout-desktop body:has(.itemDetailPage:not(.hide):not([aria-hidden="true"])) .backgroundContainer.withBackdrop:not(.backgroundContainer-transparent) {
+  background-color: rgba(5, 15, 20, .28);
+}
+.layout-desktop .itemDetailPage .detailPageWrapperContainer,
+.layout-desktop .itemDetailPage .detailPagePrimaryContainer {
+  background: linear-gradient(transparent, var(--nk-bg) var(--nk-overlap));
+}
+.layout-desktop .itemDetailPage .detailPageSecondaryContainer {
+  background: var(--nk-bg);
+}
 .layout-mobile .itemDetailPage {
   background: var(--nk-bg);
 }
@@ -1284,36 +1300,51 @@ html, .backgroundContainer {
   filter: drop-shadow(0 3px 14px #0009);
   pointer-events: none;
 }
-.layout-desktop .itemDetailPage {
-  --nk-art-width: min(24vw, clamp(12rem, 21vw, 37rem));
+/* The title and description share one grid track. Keep the poster in its
+   own track so its width is counted once, even with Jellyfin's card margins. */
+.layout-desktop .itemDetailPage .detailPagePrimaryContainer {
+  display: grid;
+  grid-template-columns: var(--nk-art-width) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 3.7vw;
+  padding-left: 3.3vw;
+  padding-right: 3.3vw;
+  box-sizing: border-box;
+  margin-top: calc(0px - var(--nk-overlap));
+}
+.layout-desktop .itemDetailPage .detailPagePrimaryContainer > .detailImageContainer {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  min-width: 0;
+  padding-bottom: 1rem;
 }
 .layout-desktop .itemDetailPage .detailImageContainer .card {
-  width: var(--nk-art-width);
-  max-width: 24vw;
-  top: -10rem;
-  margin-bottom: -10rem;
+  float: none;
+  width: 100%;
+  max-width: none;
+  top: 0;
+  left: auto;
+  right: auto;
+  margin: 0 !important;
   filter: drop-shadow(0 12px 24px #0007);
 }
-/* The floated artwork reserves vertical space. The ribbon and overview
-   already reserve its horizontal space with their shared left padding. */
-.layout-desktop[dir="ltr"] .itemDetailPage .detailImageContainer .card {
-  left: 3.3%;
-  margin-right: calc(0px - var(--nk-art-width));
+.layout-desktop .itemDetailPage .detailPagePrimaryContainer > .detailRibbon,
+.layout-desktop .itemDetailPage .detailPagePrimaryContainer > .detailPagePrimaryContent {
+  grid-column: 2;
+  min-width: 0;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
 }
 .layout-desktop .itemDetailPage .detailRibbon {
   position: relative;
-  margin-top: -7.2em;
+  margin-top: 0;
   height: auto;
   min-height: 7.2em;
   padding-top: .75rem;
   padding-bottom: .75rem;
   box-sizing: border-box;
-  background: linear-gradient(0deg, var(--nk-bg), rgba(7,14,18,.48), transparent);
+  background: transparent;
   gap: 1.25rem;
-}
-.layout-desktop[dir="ltr"] .itemDetailPage .detailRibbon,
-.layout-desktop[dir="ltr"] .itemDetailPage .detailPagePrimaryContent {
-  padding-left: calc(7vw + var(--nk-art-width));
 }
 .layout-mobile .itemDetailPage .detailRibbon {
   background: var(--nk-bg);
@@ -1416,8 +1447,8 @@ html, .backgroundContainer {
   .layout-desktop .itemDetailPage .mainDetailButtons .detailButton {
     font-size: clamp(1rem, .8vw, 1.5rem);
   }
+  .layout-desktop .itemDetailPage { --nk-overlap: 10rem; }
   .layout-desktop .itemDetailPage .detailRibbon {
-    margin-top: -10rem;
     min-height: 10rem;
   }
 }
@@ -1608,4 +1639,5 @@ html, .backgroundContainer {
 @media (max-width: 46em) and (orientation: portrait) {
   .layout-mobile .skip-button-container { bottom: calc(11.5rem + env(safe-area-inset-bottom, 0px)); }
 }
+
 /* End of Nachtkino 2 WIP */
