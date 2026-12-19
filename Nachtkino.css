@@ -432,18 +432,22 @@ html, .backgroundContainer {
 .MuiToolbar-root .MuiStack-root > a.MuiButton-root.MuiButton-sizeLarge:first-child > .MuiButton-startIcon > img {
   visibility: hidden;
 }
-/* The mobile home toolbar replaces the server link with a menu button.
-   Use only the free space in the action row so the controls never move. */
+/* Keep the mobile wordmark on the toolbar while Jellyfin rebuilds its
+   action buttons. The loaded home sections also identify the home view. */
 @media (max-width: 899.98px) {
-  body:has(#indexPage:not(.hide):not([aria-hidden="true"]))
-  .MuiToolbar-root.padded-left.padded-right > .MuiIconButton-root + .MuiBox-root::before {
+  body:has(#indexPage:not(.hide), #homeTab.is-active, .homeSectionsContainer)
+  .MuiToolbar-root.padded-left.padded-right:has(> .MuiIconButton-root):not(:has(> .MuiStack-root)) > .MuiIconButton-root {
+    order: -1;
+  }
+  body:has(#indexPage:not(.hide), #homeTab.is-active, .homeSectionsContainer)
+  .MuiToolbar-root.padded-left.padded-right:has(> .MuiIconButton-root):not(:has(> .MuiStack-root))::before {
     content: "";
-    flex: 1 1 0px;
+    /* Prioritize the wordmark over the flexible spacer, never over controls. */
+    flex: 1000 1 0px;
     min-width: 0;
     max-width: clamp(100px, 30vw, 150px);
     height: 30px;
     align-self: center;
-    margin-inline-end: auto;
     background: var(--nk-moflix) center / contain no-repeat;
     pointer-events: none;
   }
