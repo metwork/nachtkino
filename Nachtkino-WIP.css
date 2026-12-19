@@ -1702,6 +1702,9 @@ html, .backgroundContainer {
   --nk-overlap: clamp(8rem, 19vh, 18rem);
   --nk-banner-height: clamp(24rem, 60vh, 65rem);
   --nk-art-gap: clamp(1.6rem, 2.7vw, 5rem);
+  --nk-series-width: min(35vw, 34rem);
+  --nk-series-height: min(13vh, 10rem);
+  --nk-series-gap: .65rem;
 }
 .layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop) {
   height: var(--nk-banner-height);
@@ -1713,10 +1716,10 @@ html, .backgroundContainer {
     linear-gradient(180deg,#030c10ad,transparent 31%);
 }
 .layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop) + .detailLogo:not(.hide) {
-  --nk-logo-height: min(13vh, 10rem);
+  --nk-logo-height: var(--nk-series-height);
   left: calc(3.3vw + var(--nk-art-width) + var(--nk-art-gap));
-  top: calc(0px - var(--nk-overlap) - .65rem);
-  width: min(35vw, 34rem);
+  top: calc(0px - var(--nk-overlap) - var(--nk-series-gap));
+  width: var(--nk-series-width);
   background-position: left bottom;
 }
 .layout-desktop .itemDetailPage .detailPagePrimaryContainer {
@@ -1730,6 +1733,37 @@ html, .backgroundContainer {
 .layout-desktop .itemDetailPage .detailLogo[style*="background-image"]:not(.hide) ~ .detailPageWrapperContainer .nameContainer .subtitle {
   font-size: clamp(1.35rem, 1.7vw, 2.45rem);
   letter-spacing: -.025em;
+}
+/* Keep Jellyfin's native series action and accessible name. The logo is
+   hidden at 68.75em and below, where the normal text link must remain. */
+@media (min-width: 68.751em) {
+  .layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop) + .detailLogo[style*="background-image"][style*="url("]:not(.hide) ~ .detailPageWrapperContainer .nameContainer h1.parentName {
+    position: relative;
+    margin: 0;
+    overflow: visible;
+  }
+  .layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop) + .detailLogo[style*="background-image"][style*="url("]:not(.hide) ~ .detailPageWrapperContainer .nameContainer h1.parentName a[data-type="Series"] {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + var(--nk-series-gap));
+    z-index: 3;
+    display: block;
+    box-sizing: border-box;
+    width: var(--nk-series-width);
+    height: var(--nk-series-height);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-indent: -9999px;
+    background: transparent;
+    cursor: pointer;
+    border-radius: .5rem;
+  }
+  .layout-desktop .itemDetailPage .nameContainer h1.parentName a[data-type="Series"]:focus {
+    outline: 2px solid var(--nk-accent);
+    outline-offset: 4px;
+  }
 }
 .layout-desktop .itemDetailPage .detailImageContainer .card {
   filter: drop-shadow(0 1.2rem 1.7rem #0008);
