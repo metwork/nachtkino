@@ -1,5 +1,5 @@
 /**
- * NACHTKINO 2 WIP / Jellyfin Web
+ * NACHTKINO 3 WIP / Jellyfin Web
  *
  * Select the dark theme and back up your custom CSS before installing.
  * Use Settings > Display for a single client or Dashboard > Branding
@@ -1246,7 +1246,7 @@ html, .backgroundContainer {
     --nk-body: clamp(15px, .74vw, 20px);
   }
 }
-/* Nachtkino 2 WIP | Detail pages */
+/* Nachtkino | Detail pages */
 :root {
   --nk-gold: #e2bb79;
 }
@@ -1695,5 +1695,419 @@ html, .backgroundContainer {
   outline: 2px solid var(--nk-accent);
   outline-offset: -2px;
 }
+/* Nachtkino 3 | Artwork and title share the same left edge.
+   Keep the preview in its own column and the controls below the title text. */
+.layout-desktop .itemDetailPage {
+  --nk-art-width: min(22vw, 29vh, 27rem);
+  --nk-overlap: clamp(8rem, 19vh, 18rem);
+  --nk-banner-height: clamp(24rem, 60vh, 65rem);
+  --nk-art-gap: clamp(1.6rem, 2.7vw, 5rem);
+}
+.layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop) {
+  height: var(--nk-banner-height);
+}
+.layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop)::after {
+  background:
+    linear-gradient(0deg,#070e12 0%,rgba(7,14,18,.74) 21%,transparent 62%),
+    linear-gradient(98deg,rgba(3,14,19,.78),rgba(4,17,21,.32) 40%,transparent 78%),
+    linear-gradient(180deg,#030c10ad,transparent 31%);
+}
+.layout-desktop .itemDetailPage .itemBackdrop:not(.personBackdrop) + .detailLogo:not(.hide) {
+  --nk-logo-height: min(13vh, 10rem);
+  left: calc(3.3vw + var(--nk-art-width) + var(--nk-art-gap));
+  top: calc(0px - var(--nk-overlap) - .65rem);
+  width: min(35vw, 34rem);
+  background-position: left bottom;
+}
+.layout-desktop .itemDetailPage .detailPagePrimaryContainer {
+  column-gap: var(--nk-art-gap);
+}
+.layout-desktop .itemDetailPage .detailLogo[style*="background-image"]:not(.hide) ~ .detailPageWrapperContainer .nameContainer h1.parentName {
+  font-size: clamp(1rem, 1vw, 1.4rem);
+  letter-spacing: .03em;
+  color: var(--nk-sub);
+}
+.layout-desktop .itemDetailPage .detailLogo[style*="background-image"]:not(.hide) ~ .detailPageWrapperContainer .nameContainer .subtitle {
+  font-size: clamp(1.35rem, 1.7vw, 2.45rem);
+  letter-spacing: -.025em;
+}
+.layout-desktop .itemDetailPage .detailImageContainer .card {
+  filter: drop-shadow(0 1.2rem 1.7rem #0008);
+}
+.layout-desktop .itemDetailPage .detailRibbon {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 0;
+  padding: 0 0 1.1rem;
+  gap: .45rem;
+}
+.layout-desktop .itemDetailPage .detailRibbon .infoWrapper {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 74rem;
+  min-width: 0;
+}
+.layout-desktop .itemDetailPage .mainDetailButtons {
+  max-width: 100%;
+  margin: .35rem 0 0;
+  padding: 0;
+  justify-content: flex-start;
+  align-items: center;
+}
+.itemDetailPage .mainDetailButtons .btnPlay.detailButton[title]:not(.hide) {
+  display: inline-flex;
+  flex-direction: row;
+  width: auto;
+  max-width: 100%;
+  justify-content: center;
+  align-items: center;
+  padding: .7em 1.4em .7em 1em !important;
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+.itemDetailPage .mainDetailButtons .btnPlay.detailButton[title]::after {
+  content: attr(title);
+  margin-inline-start: .45em;
+  line-height: 1.25;
+  white-space: normal;
+}
+.itemDetailPage .itemMiscInfo > .mediaInfoItem:not(.mediaInfoIconItem):not(.hide),
+.itemDetailPage .itemMiscInfo > span:not(.material-icons):not(.hide) {
+  align-items: center;
+  border-radius: .5em;
+  padding: .23em .55em;
+  margin: .2em .45em .2em 0;
+  background: #11252cdb;
+  color: #e2efee;
+  font-size: .88em;
+  line-height: 1.4;
+}
+.itemDetailPage .itemMiscInfo .starIcon,
+.itemDetailPage .itemMiscInfo .star,
+.itemDetailPage .itemMiscInfo .starRatingContainer { color: var(--nk-gold) !important; }
+.itemDetailPage .detailSectionContent .tagline {
+  color: var(--nk-gold);
+  letter-spacing: .02em;
+}
+.itemDetailPage .detailSectionContent .overview { line-height: 1.55; max-width: 68ch; }
+.layout-desktop .itemDetailPage .trackSelections {
+  max-width: min(100%, 42em);
+  margin: .25em 0 1em;
+}
+.layout-desktop .itemDetailPage .trackSelections .trackSelectionFieldContainer {
+  margin: .3em 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.layout-desktop .itemDetailPage .trackSelections .detailTrackSelect {
+  padding-block: .32em;
+  font-size: .93em;
+}
+.layout-desktop .itemDetailPage .detailPagePrimaryContent { max-width: 72rem; }
+.itemDetailPage .detailSectionContent .itemTags,
+.itemDetailPage .detailSectionContent .itemExternalLinks { font-size: .9em; color: var(--nk-sub); line-height: 1.6; }
 
-/* End of Nachtkino 2 WIP */
+/* Navigation | Keep playback surfaces and their controls independent. */
+.layout-desktop .skinHeader.skinHeader-withBackground:not(.osdHeader):not(.semiTransparent),
+.layout-desktop header.MuiAppBar-root:not(.osdHeader):not(.videoOsd-appBar) {
+  background: rgba(7,18,23,.82);
+  box-shadow: inset 0 -1px #b4f5ee13;
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+.layout-desktop .skinHeader:not(.osdHeader) .emby-tab-button,
+.layout-desktop .MuiToolbar-root a.MuiButton-root:not([href$="#/"]):not([href="/"]) {
+  border-radius: 2rem;
+  transition: background-color .18s ease, color .18s ease;
+}
+@media (min-width: 82em) {
+  .layout-desktop .MuiToolbar-root a.MuiButton-root + a.MuiButton-root { margin-inline-start: .42rem; }
+}
+.layout-desktop .skinHeader:not(.osdHeader) .emby-tab-button-active,
+.layout-desktop .MuiToolbar-root a.MuiButton-root[aria-current="page"],
+.layout-desktop .MuiToolbar-root a.MuiButton-root.MuiButton-textPrimary,
+.layout-desktop .MuiToolbar-root a.MuiButton-root.active {
+  background-color: #47e1ce18;
+  color: var(--nk-accent);
+  box-shadow: inset 0 0 0 1px #55dbcb23;
+}
+.layout-desktop .skinHeader:not(.osdHeader) .emby-tab-button-active::after { opacity: 0; }
+@supports selector(body:has(.itemDetailPage)) {
+  .layout-desktop body:has(.itemDetailPage:not(.hide):not([aria-hidden="true"])) .backgroundContainer.withBackdrop:not(.backgroundContainer-transparent) {
+    background-color: rgba(5,15,20,.14);
+  }
+  .layout-desktop body:has(.itemDetailPage:not(.hide):not([aria-hidden="true"])) header.MuiAppBar-root:not(.osdHeader):not(.videoOsd-appBar) {
+    background: linear-gradient(#04101566,transparent);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@keyframes nk-glass {
+  to { background-color: #07151bc9; backdrop-filter: blur(18px) saturate(130%); }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .layout-desktop body:has(.itemDetailPage:not(.hide):not([aria-hidden="true"])) header.MuiAppBar-root:not(.osdHeader):not(.videoOsd-appBar) {
+      animation: nk-glass linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 115px;
+    }
+  }
+}
+
+/* Home | Let artwork fill the hero while keeping all rails reachable. */
+@media (min-width: 70em) {
+  .layout-desktop .homeSectionsContainer { --nk-hero: 46vw; }
+  .layout-desktop .homeSectionsContainer > .section1.verticalSection .cardImageContainer::before {
+    background: linear-gradient(0deg,#04151b 0%,#04151bc9 17%,transparent 63%),
+                linear-gradient(115deg,#021620ac,transparent 65%);
+  }
+  .layout-desktop .homeSectionsContainer > .section1.verticalSection:not(.hide):not(:empty) {
+    box-shadow: 0 14px 36px #0005, 0 0 32px #27b4aa16;
+  }
+  .layout-desktop .homeSectionsContainer > .section1.verticalSection:focus-within,
+  .layout-desktop .homeSectionsContainer > .section1.verticalSection:hover {
+    filter: drop-shadow(0 0 12px #22c5ae33);
+  }
+  .layout-desktop .homeSectionsContainer > .section0.verticalSection .cardScalable {
+    background: radial-gradient(ellipse at 0% 50%,var(--nk-lib-tint),transparent 90%),#101e25;
+  }
+}
+@media (min-width: 112.5em) and (min-aspect-ratio: 2/1) {
+  .layout-desktop .homeSectionsContainer { --nk-hero: 41.5vw; }
+}
+.homeSectionsContainer .card[data-collectiontype] .cardBox::before {
+  filter: drop-shadow(0 0 7px #74e6de3b);
+}
+.homeSectionsContainer .card[data-collectiontype="movies"] .cardBox {
+  --nk-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='3' width='20' height='18' rx='3'/%3E%3Cpath d='M6 3v18M18 3v18M2 9h4m-4 6h4m12 0h4m-4-6h4M10 9l5 3-5 3Z'/%3E%3C/svg%3E") !important;
+}
+.homeSectionsContainer .card[data-collectiontype="tvshows"] .cardBox {
+  --nk-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linejoin='round' stroke-linecap='round'%3E%3Crect x='2' y='4' width='20' height='14' rx='3'/%3E%3Cpath d='M8 21h8M10 8l5 3-5 3Z'/%3E%3C/svg%3E") !important;
+}
+.libraryPage .itemProgressBar {
+  border-radius: 1rem;
+  background: #c3eced47;
+  overflow: hidden;
+}
+.libraryPage .itemProgressBarForeground:not(.itemProgressBarForeground-recording) {
+  border-radius: inherit;
+  background: linear-gradient(90deg,#0eaca3,#64f0d7);
+}
+
+/* Posters | Zoom the artwork inside the frame so rail edges stay intact. */
+@media (hover: hover) and (pointer: fine) {
+  .layout-desktop .libraryPage .card-hoverable[class*="PortraitCard"] .cardScalable,
+  .layout-desktop .libraryPage .portraitCard.card-hoverable .cardScalable {
+    overflow: hidden;
+    border-radius: var(--nk-radius);
+  }
+  .layout-desktop .libraryPage .card-hoverable[class*="PortraitCard"]:hover .cardScalable,
+  .layout-desktop .libraryPage .portraitCard.card-hoverable:hover .cardScalable {
+    box-shadow: 0 6px 21px #28d1c436;
+  }
+  .layout-desktop .libraryPage .card-hoverable[class*="PortraitCard"] .cardOverlayContainer,
+  .layout-desktop .libraryPage .portraitCard.card-hoverable .cardOverlayContainer {
+    background: linear-gradient(0deg,#020b10dc,#05171d52 60%,#04172040);
+  }
+  .layout-desktop .libraryPage .card-hoverable[class*="PortraitCard"] .cardOverlayFab-primary,
+  .layout-desktop .libraryPage .portraitCard.card-hoverable .cardOverlayFab-primary {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: 0;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+    box-shadow: 0 4px 18px #01171b90;
+  }
+  .layout-desktop .libraryPage .card-hoverable[class*="PortraitCard"] .cardOverlayButton-br button,
+  .layout-desktop .libraryPage .portraitCard.card-hoverable .cardOverlayButton-br button {
+    border-radius: 50%;
+    background-color: #07151bba;
+    margin-inline: 2px;
+  }
+  .layout-desktop .homeSectionsContainer .verticalSection:not(:hover):not(:focus-within) .emby-scrollbuttons {
+    opacity: .48;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .layout-desktop .libraryPage .card-hoverable .cardImageContainer,
+  .layout-desktop .libraryPage .card-hoverable .cardScalable,
+  .layout-desktop .homeSectionsContainer .emby-scrollbuttons {
+    transition: transform .24s ease, box-shadow .22s ease, opacity .18s ease;
+  }
+  .layout-desktop .libraryPage .card-hoverable[class*="PortraitCard"]:hover .cardImageContainer,
+  .layout-desktop .libraryPage .portraitCard.card-hoverable:hover .cardImageContainer {
+    transform: scale(1.045);
+  }
+}
+
+/* Episodes | A list index is not a season number. Only decorate real labels. */
+.itemDetailPage .listItem[data-type="Episode"] {
+  margin-block: .6rem;
+  padding: .65rem;
+  background: linear-gradient(100deg,#10252c,#0d1b2180);
+  border-radius: 1rem;
+  box-shadow: inset 0 0 0 1px #b0f4e812;
+}
+.itemDetailPage .listItem[data-type="Episode"]:hover,
+.itemDetailPage .listItem[data-type="Episode"]:focus-within,
+.itemDetailPage .nextUpItems .listItem[data-type="Episode"]:first-child {
+  background: linear-gradient(100deg,#11383b,#0d2229);
+  box-shadow: inset 3px 0 var(--nk-accent);
+}
+.itemDetailPage .nextUpItems .card[data-type="Episode"]:first-child .cardScalable {
+  box-shadow: 0 0 0 2px #4ddfceac;
+}
+.itemDetailPage .listItem[data-type="Episode"] .listItemImage-large {
+  --nk-still: clamp(11rem, 19vw, 26rem);
+  position: relative;
+  width: var(--nk-still);
+  flex: 0 0 var(--nk-still);
+  height: calc(var(--nk-still) * .5625);
+  border-radius: .75rem;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+.itemDetailPage [data-type="Episode"] .listItem-indexnumberleft,
+.itemDetailPage [data-type="Episode"] .episodeNumber {
+  min-width: 1.65em;
+  padding: .25em .48em;
+  text-align: center;
+  border-radius: .55em;
+  background-color: #16353a;
+  color: #acf4e7;
+  font-variant-numeric: tabular-nums;
+}
+.itemDetailPage [data-type="Episode"] .playedIndicator {
+  background-color: #06161cda;
+  color: #84e8dc;
+}
+.itemDetailPage [data-type="Episode"] .playedIndicator svg { fill: currentColor; }
+.itemDetailPage [data-type="Episode"] .listItemImage .itemProgressBar,
+.itemDetailPage [data-type="Episode"] .cardImageContainer .itemProgressBar {
+  height: 5px;
+  margin: 0;
+}
+.itemDetailPage [data-type="Episode"] .listItem-overview {
+  max-width: 74ch;
+  line-height: 1.5;
+  color: var(--nk-sub);
+}
+
+/* Settings, filters, search and feedback. Keep native scrolling intact. */
+.mainDrawer, .dialog:not(.dialog-fullscreen), .MuiMenu-paper, .MuiAutocomplete-paper {
+  background-color: #102027;
+  color: var(--nk-text);
+}
+.dialog.actionsheet-not-fullscreen, .MuiMenu-paper, .MuiPopover-paper {
+  box-shadow: 0 16px 46px #0007, 0 0 0 1px #aaf2e321;
+}
+.actionSheet .actionSheetMenuItem:hover, .MuiMenu-paper .MuiMenuItem-root:hover,
+.mainDrawer .navMenuOption:hover, .MuiMenu-paper .MuiMenuItem-root.Mui-selected {
+  background-color: var(--nk-hover);
+  color: #91f2e3;
+}
+#searchPage .searchFields, .userPreferencesPage .paperList,
+#userSettingsPage .paperList, .settingsPage .paperList,
+.filterDialog .paperList, .MuiDrawer-paper .MuiList-root {
+  background-color: #102027bf;
+  border-radius: 1rem;
+  box-shadow: inset 0 0 0 1px var(--nk-line);
+}
+#searchPage .searchfields input, #searchPage .searchFields input,
+.searchInputContainer .emby-input, .settingsPage .emby-input,
+.userPreferencesPage .emby-select, .settingsPage .emby-select,
+.dialog .emby-select, .filterDialog .emby-input, .dialog .emby-input,
+.MuiDialog-paper .MuiOutlinedInput-root, .MuiAutocomplete-root .MuiOutlinedInput-root {
+  background-color: #0c2027;
+  color: var(--nk-text);
+  border-radius: .75rem;
+  border-color: #78ccbd47;
+}
+.dialog .emby-input:focus, .dialog .emby-select:focus,
+.searchInputContainer .emby-input:focus, .settingsPage .emby-input:focus {
+  outline: 2px solid var(--nk-accent);
+  outline-offset: 2px;
+}
+.toast, .MuiSnackbarContent-root {
+  color: var(--nk-text);
+  background: #11272e;
+  border-radius: .9rem;
+  box-shadow: inset 3px 0 var(--nk-gold), 0 8px 26px #0005;
+}
+.libraryPage, .mainDrawer, .dialog, .actionSheetScroller, .verticalSection .emby-scroller {
+  scrollbar-color: #427477 transparent;
+  scrollbar-width: thin;
+}
+.libraryPage::-webkit-scrollbar-thumb, .dialog ::-webkit-scrollbar-thumb,
+.mainDrawer ::-webkit-scrollbar-thumb {
+  border-radius: 1rem;
+  background-color: #427477;
+}
+.mdl-spinner .mdl-spinner__layer, .libraryPage .MuiCircularProgress-root,
+.dialog .MuiCircularProgress-root { color: var(--nk-accent); border-color: var(--nk-accent); }
+@keyframes nk-sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .libraryPage .cardImageContainer.lazy:not([style*="background-image"]):not(.lazy-image-loaded) {
+    background-image: linear-gradient(105deg,#102127 35%,#1c373c 50%,#102127 65%);
+    background-size: 250% 100%;
+    animation: nk-sheen 1.8s ease-in-out infinite;
+  }
+}
+
+/* Phones and small tablets | Preserve the three-column profile grid. */
+.layout-mobile .itemDetailPage .itemBackdrop:not(.personBackdrop) {
+  height: clamp(10rem,55vw,38vh);
+}
+.layout-mobile .itemDetailPage .detailRibbon {
+  padding: .35rem 4vw .7rem;
+}
+.layout-mobile .itemDetailPage .nameContainer h1 {
+  font-size: clamp(1.45rem,6.1vw,2rem);
+}
+.layout-mobile .itemDetailPage .itemMiscInfo { font-size: .92rem; }
+.layout-mobile .itemDetailPage .mainDetailButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .32rem;
+  margin-block: .7rem .2rem;
+}
+.layout-mobile .itemDetailPage .detailButton,
+.layout-mobile .itemDetailPage .detailTrackSelect,
+.layout-mobile .actionSheet .actionSheetMenuItem,
+.layout-mobile #loginPage .readOnlyContent button,
+.layout-mobile .mainDrawer .navMenuOption {
+  min-height: 44px;
+}
+.layout-mobile .itemDetailPage .trackSelections .selectContainer .detailTrackSelect {
+  min-height: 44px;
+}
+.layout-mobile .itemDetailPage .listItem[data-type="Episode"] .listItemImage-large {
+  --nk-still: clamp(5.5rem,29vw,14rem);
+}
+.layout-mobile .itemDetailPage .listItem[data-type="Episode"] .listItemBody { min-width: 0; }
+.layout-mobile .itemDetailPage .listItem[data-type="Episode"] { padding: .45rem; }
+.layout-mobile #loginPage #divUsers .cardScalable {
+  box-shadow: 0 3px 12px #0004, inset 0 0 0 1px var(--nk-line);
+}
+.layout-mobile #loginPage #divUsers .card:focus-within .cardScalable {
+  outline: 2px solid var(--nk-accent);
+  outline-offset: 2px;
+}
+@media (orientation: landscape) and (max-height: 34em) {
+  .layout-mobile .itemDetailPage .itemBackdrop:not(.personBackdrop) { height: 30vh; }
+  .layout-mobile .itemDetailPage .mainDetailButtons { margin-top: .35rem; }
+  .layout-mobile #indexPage .homeSectionsContainer .overflowPortraitCard { width: clamp(8rem,22vw,11rem); }
+  .layout-mobile #indexPage .homeSectionsContainer .overflowBackdropCard { width: clamp(14rem,40vw,22rem); }
+  .layout-mobile #loginPage > .padded-bottom-page { justify-content: flex-start; }
+}
+
+
+/* End of Nachtkino 3 WIP */
